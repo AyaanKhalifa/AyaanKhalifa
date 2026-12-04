@@ -18,25 +18,17 @@
     .disp { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
   </style>
 
-  <!-- Card 1: Agentic AI Core -->
   <rect x="2" y="2" width="384" height="316" rx="20" fill="url(#cardBg)" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1.5"/>
   <text x="26" y="34" class="mono" font-size="12" font-weight="700" fill="#C084FC" letter-spacing="1.6">01 // AGENTIC AI PIPELINE</text>
   <text x="26" y="54" class="mono" font-size="10.5" fill="#64748B">JARVIS &amp; EDITH MULTI-AGENT ARCHITECTURE</text>
 
-  <!-- Animated Node Flow -->
   <path id="aiFlow1" d="M 94 114 C 145 114, 145 154, 194 154" stroke="url(#flowGrad)" stroke-width="2" stroke-opacity="0.55"/>
   <path id="aiFlow2" d="M 94 196 C 145 196, 145 154, 194 154" stroke="#FF2D78" stroke-width="2" stroke-opacity="0.45"/>
   <path id="aiFlow3" d="M 274 154 L 320 154" stroke="#00D4FF" stroke-width="2" stroke-opacity="0.65"/>
 
-  <circle r="4" fill="#00D4FF">
-    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 94 114 C 145 114, 145 154, 194 154"/>
-  </circle>
-  <circle r="4" fill="#FF2D78">
-    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 94 196 C 145 196, 145 154, 194 154"/>
-  </circle>
-  <circle r="4" fill="#10B981">
-    <animateMotion dur="1.6s" repeatCount="indefinite" path="M 274 154 L 320 154"/>
-  </circle>
+  <circle r="4" fill="#00D4FF"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 94 114 C 145 114, 145 154, 194 154"/></circle>
+  <circle r="4" fill="#FF2D78"><animateMotion dur="2.6s" repeatCount="indefinite" path="M 94 196 C 145 196, 145 154, 194 154"/></circle>
+  <circle r="4" fill="#10B981"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 274 154 L 320 154"/></circle>
 
   <rect x="26" y="92" width="76" height="44" rx="10" fill="#0C0F22" stroke="#7C3AED" stroke-opacity="0.5"/>
   <text x="64" y="112" text-anchor="middle" class="mono" font-size="10" fill="#EEF2FF">PROMPT</text>
@@ -58,7 +50,6 @@
   <text x="40" y="267" class="mono" font-size="10.5" fill="#00D4FF">Python · FastAPI · OpenAI · LangChain · Prompt Chaining</text>
   <text x="40" y="284" class="mono" font-size="10" fill="#8892B4">Autonomous workflows, tool calling &amp; real-time web ops</text>
 
-  <!-- Card 2: Full-Stack Ecosystem -->
   <rect x="404" y="2" width="388" height="316" rx="20" fill="url(#cardBg)" stroke="#00D4FF" stroke-opacity="0.35" stroke-width="1.5"/>
   <text x="428" y="34" class="mono" font-size="12" font-weight="700" fill="#00D4FF" letter-spacing="1.6">02 // FULL-STACK MATRIX</text>
   <text x="428" y="54" class="mono" font-size="10.5" fill="#64748B">PRODUCTION WEB &amp; CROSS-PLATFORM STACK</text>
@@ -75,14 +66,12 @@
   <text x="444" y="254" class="mono" font-size="10" font-weight="700" fill="#FFB700" letter-spacing="1.4">DATA &amp; MOBILE</text>
   <text x="444" y="278" class="disp" font-size="13.5" font-weight="600" fill="#EEF2FF">Firebase · Supabase · MySQL · MongoDB · Flutter</text>
 
-  <!-- Card 3: Skill Radar -->
   <rect x="810" y="2" width="388" height="316" rx="20" fill="url(#cardBg)" stroke="#FF2D78" stroke-opacity="0.35" stroke-width="1.5"/>
   <text x="834" y="34" class="mono" font-size="12" font-weight="700" fill="#FB7185" letter-spacing="1.6">03 // CAPABILITY RADAR</text>
   <text x="834" y="54" class="mono" font-size="10.5" fill="#64748B">CORE ENGINEERING PROFICIENCY</text>
 
   <polygon points="1000.0,147.9 1028.6,168.7 1017.7,202.4 982.3,202.4 971.4,168.7" fill="none" stroke="#7C3AED" stroke-opacity="0.25" stroke-width="1"/><polygon points="1000.0,122.1 1053.2,160.7 1032.9,223.2 967.1,223.2 946.8,160.7" fill="none" stroke="#7C3AED" stroke-opacity="0.25" stroke-width="1"/><polygon points="1000.0,92.0 1081.8,151.4 1050.5,247.6 949.5,247.6 918.2,151.4" fill="none" stroke="#7C3AED" stroke-opacity="0.25" stroke-width="1"/>
   <line x1="1000" y1="178" x2="1000.0" y2="92.0" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="1081.8" y2="151.4" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="1050.5" y2="247.6" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="949.5" y2="247.6" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="918.2" y2="151.4" stroke="#7C3AED" stroke-opacity="0.25"/>
-  <!-- Animated Radar Sweep Line -->
   <line x1="1000" y1="178" x2="1000" y2="92" stroke="#00D4FF" stroke-width="2" stroke-opacity="0.65">
     <animateTransform attributeName="transform" type="rotate" from="0 1000 178" to="360 1000 178" dur="6s" repeatCount="indefinite"/>
   </line>

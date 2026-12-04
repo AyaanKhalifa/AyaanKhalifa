@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://ayaankhalifa.github.io/Portfolio/">
-  <img src="./assets/hud-header.svg" width="100%" alt="Ayaan Khalifa — Full-Stack Developer & Agentic AI Engineer" />
+  <img src="./assets/hud-header.svg" width="100%" alt="Ayaan Khalifa — Full-Stack Architect & Agentic AI Engineer" />
 </a>
 
 <br/><br/>
@@ -28,43 +28,41 @@
 
 <br/><br/>
 
-### ⚡ Featured Live Deployments
+### ⚡ Featured Live Deployments *(Click any card to launch)*
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h4>💬 <a href="https://github.com/AyaanKhalifa/heyo">HEYO</a> · <a href="https://heyo-sandy.vercel.app"><code>Live ↗</code></a></h4>
-      <p>Privacy-first social introduction platform — <em>"Say hello, naturally."</em></p>
-      <code>React 18</code> · <code>Framer Motion</code> · <code>Tailwind</code> · <code>Supabase</code>
+    <td width="33.3%" align="center">
+      <a href="https://heyo-sandy.vercel.app">
+        <img src="./assets/card-heyo.svg" width="100%" alt="HEYO Platform — Live" />
+      </a>
     </td>
-    <td width="50%" valign="top">
-      <h4>🤖 <a href="https://github.com/AyaanKhalifa/jarvis">Jarvis AI</a> · <a href="https://jarvis-assistant-302.preview.emergentagent.com/"><code>Live ↗</code></a></h4>
-      <p>Agentic AI assistant with voice commands, RAG workflows, and task automation.</p>
-      <code>Python</code> · <code>FastAPI</code> · <code>LLMs</code> · <code>Agentic AI</code>
+    <td width="33.3%" align="center">
+      <a href="https://jarvis-assistant-302.preview.emergentagent.com/">
+        <img src="./assets/card-jarvis.svg" width="100%" alt="Jarvis AI Core — Live" />
+      </a>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>✈️ <a href="https://github.com/AyaanKhalifa/ha">Habibi Airways</a> · <a href="https://ha-jade.vercel.app"><code>Live ↗</code></a></h4>
-      <p>Airline booking system with real-time seat selection, fare matrix, and auth.</p>
-      <code>React</code> · <code>Firebase</code> · <code>Node.js</code> · <code>JavaScript</code>
-    </td>
-    <td width="50%" valign="top">
-      <h4>🏨 <a href="https://github.com/AyaanKhalifa/hotel">Royale Vista HMS</a> · <a href="https://royalevista.infinityfree.me/"><code>Live ↗</code></a></h4>
-      <p>Full-stack hospitality platform with room booking and admin analytics.</p>
-      <code>PHP</code> · <code>React</code> · <code>MySQL</code> · <code>REST API</code>
+    <td width="33.3%" align="center">
+      <a href="https://ha-jade.vercel.app">
+        <img src="./assets/card-ha.svg" width="100%" alt="Habibi Airways — Live" />
+      </a>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h4>📱 <a href="https://github.com/AyaanKhalifa/JobSal">WorkFlow Pro</a> · <a href="https://job-sal.vercel.app"><code>Live ↗</code></a></h4>
-      <p>Cross-platform web &amp; Android workflow analytics app with Excel exports.</p>
-      <code>React</code> · <code>Capacitor</code> · <code>Recharts</code> · <code>Firebase</code>
+    <td width="33.3%" align="center">
+      <a href="https://royalevista.infinityfree.me/">
+        <img src="./assets/card-hotel.svg" width="100%" alt="Royale Vista HMS — Live" />
+      </a>
     </td>
-    <td width="50%" valign="top">
-      <h4>💸 <a href="https://github.com/AyaanKhalifa/spend">Spend</a> · <a href="https://spend-tau.vercel.app"><code>Live ↗</code></a></h4>
-      <p>Personal expense &amp; financial analytics tracker with interactive charts.</p>
-      <code>React</code> · <code>Recharts</code> · <code>Firebase</code> · <code>UI/UX</code>
+    <td width="33.3%" align="center">
+      <a href="https://job-sal.vercel.app">
+        <img src="./assets/card-workflow.svg" width="100%" alt="WorkFlow Pro — Live" />
+      </a>
+    </td>
+    <td width="33.3%" align="center">
+      <a href="https://spend-tau.vercel.app">
+        <img src="./assets/card-spend.svg" width="100%" alt="Spend Tracker — Live" />
+      </a>
     </td>
   </tr>
 </table>
@@ -75,44 +73,71 @@
 
 <br/>
 
+<img src="./assets/mission-timeline.svg" width="100%" alt="Mission Timeline — Journey & Credentials" />
+
+<br/>
+
 <img src="./assets/activity-wave.svg" width="100%" alt="Ship Velocity Waveform" />
 
 <br/>
 
 <details>
-  <summary><b>🧭 Engineering Journey, Experience &amp; Education (Expand)</b></summary>
+  <summary><b>🔗 Source Repositories &amp; Additional Live Apps (Expand)</b></summary>
   <br/>
   <table>
     <tr>
-      <th>Period</th>
-      <th>Role &amp; Organization</th>
-      <th>Focus</th>
+      <th>Project</th>
+      <th>Live App</th>
+      <th>Repository</th>
+      <th>Stack</th>
     </tr>
     <tr>
-      <td><code>Mar 2026 — Present</code></td>
-      <td><b>Prompt Engineer &amp; AI Developer</b> · Freelance / Self-Directed</td>
-      <td>Building Agentic AI systems (<b>Jarvis</b>, <b>EDITH</b>), RAG pipelines, prompt chaining, Python &amp; FastAPI orchestration.</td>
+      <td><b>HEYO</b></td>
+      <td><a href="https://heyo-sandy.vercel.app">heyo-sandy.vercel.app</a></td>
+      <td><a href="https://github.com/AyaanKhalifa/heyo">AyaanKhalifa/heyo</a></td>
+      <td>React 18 · Framer Motion · Supabase</td>
     </tr>
     <tr>
-      <td><code>Oct 2025 — Nov 2025</code></td>
-      <td><b>Web Development Intern (120 Hours)</b> · Thats End Technology</td>
-      <td>Dynamic React UI components, REST API pipelines, and Firebase authentication flows.</td>
+      <td><b>Jarvis AI</b></td>
+      <td><a href="https://jarvis-assistant-302.preview.emergentagent.com/">jarvis-assistant</a></td>
+      <td><a href="https://github.com/AyaanKhalifa/jarvis">AyaanKhalifa/jarvis</a></td>
+      <td>Python · FastAPI · LLMs · RAG</td>
     </tr>
     <tr>
-      <td><code>Aug 2025 — Apr 2026</code></td>
-      <td><b>Full-Stack Developer</b> · Independent Projects</td>
-      <td>Shipped Habibi Airways, Royale Vista HMS, Spend, MovieHub, WorkFlow Pro, and HEYO.</td>
+      <td><b>Habibi Airways</b></td>
+      <td><a href="https://ha-jade.vercel.app">ha-jade.vercel.app</a></td>
+      <td><a href="https://github.com/AyaanKhalifa/ha">AyaanKhalifa/ha</a></td>
+      <td>React · Firebase · Node.js</td>
     </tr>
     <tr>
-      <td><code>2023 — 2026</code></td>
-      <td><b>Bachelor of Computer Applications (BCA)</b> · VNSGU, Surat</td>
-      <td>Software engineering, Data Structures, DBMS, Operating Systems, and Networking.</td>
+      <td><b>Royale Vista HMS</b></td>
+      <td><a href="https://royalevista.infinityfree.me/">royalevista.infinityfree.me</a></td>
+      <td><a href="https://github.com/AyaanKhalifa/hotel">AyaanKhalifa/hotel</a></td>
+      <td>PHP · React · MySQL</td>
+    </tr>
+    <tr>
+      <td><b>WorkFlow Pro</b></td>
+      <td><a href="https://job-sal.vercel.app">job-sal.vercel.app</a></td>
+      <td><a href="https://github.com/AyaanKhalifa/JobSal">AyaanKhalifa/JobSal</a></td>
+      <td>React · Capacitor Android · Recharts</td>
+    </tr>
+    <tr>
+      <td><b>Spend</b></td>
+      <td><a href="https://spend-tau.vercel.app">spend-tau.vercel.app</a></td>
+      <td><a href="https://github.com/AyaanKhalifa/spend">AyaanKhalifa/spend</a></td>
+      <td>React · Recharts · Firebase</td>
+    </tr>
+    <tr>
+      <td><b>EL AI · MovieHub · Manhar</b></td>
+      <td><a href="https://elai-sepia.vercel.app">EL AI</a> · <a href="https://moviehub-peach.vercel.app">MovieHub</a> · <a href="https://manhar-tau.vercel.app">Manhar</a></td>
+      <td><a href="https://github.com/AyaanKhalifa?tab=repositories">All 27 Repositories ↗</a></td>
+      <td>React · TypeScript · GSAP · Tailwind</td>
     </tr>
   </table>
 </details>
 
 <br/>
 
-<sub>Designed &amp; engineered in <b>Luxury Neon Dark</b> · Powered by <a href="./scripts/generate_dashboard.py"><code>scripts/generate_dashboard.py</code></a> &amp; GitHub Actions</sub>
+<sub>Designed &amp; engineered in <b>Luxury Neon Dark</b> · Auto-synced via <a href="./scripts/generate_dashboard.py"><code>scripts/generate_dashboard.py</code></a> &amp; GitHub Actions</sub>
 
 </div>

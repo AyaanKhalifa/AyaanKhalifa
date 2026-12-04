@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" fill="none">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#04050D"/>
-      <stop offset="55%" stop-color="#080A18"/>
-      <stop offset="100%" stop-color="#0C0F22"/>
+      <stop offset="0%" stop-color="#03040A"/>
+      <stop offset="52%" stop-color="#080B1A"/>
+      <stop offset="100%" stop-color="#0E1228"/>
     </linearGradient>
     <linearGradient id="neonMain" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#A855F7"/>
@@ -11,112 +11,132 @@
       <stop offset="100%" stop-color="#FF2D78"/>
     </linearGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#EEF2FF"/>
-      <stop offset="45%" stop-color="#C084FC"/>
-      <stop offset="100%" stop-color="#00D4FF"/>
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#C084FC"/>
+      <stop offset="78%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
     <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.75"/>
-      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#FF2D78" stop-opacity="0.65"/>
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#00D4FF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FF2D78" stop-opacity="0.75"/>
     </linearGradient>
     <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.36"/>
       <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#7C3AED" stroke-opacity="0.09" stroke-width="1"/>
+    <radialGradient id="orbPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF2D78" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF2D78" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#7C3AED" stroke-opacity="0.09" stroke-width="1"/>
     </pattern>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <clipPath id="cardClip">
-      <rect x="2" y="2" width="1196" height="316" rx="22"/>
+      <rect x="2" y="2" width="1196" height="356" rx="24"/>
+    </clipPath>
+    <clipPath id="typeClip1">
+      <rect x="64" y="248" width="0" height="22">
+        <animate attributeName="width" values="0;660;660" keyTimes="0;0.45;1" dur="5s" repeatCount="indefinite"/>
+      </rect>
     </clipPath>
   </defs>
 
   <style>
     .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
     .disp { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
-    .pulse { animation: pulseAnim 2.2s ease-in-out infinite; }
-    .blink { animation: blinkAnim 1.1s step-end infinite; }
-    .scan { animation: scanAnim 5.5s linear infinite; }
-    @keyframes pulseAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pulse { animation: pulseAnim 2s ease-in-out infinite; }
+    .blink { animation: blinkAnim 1s step-end infinite; }
+    .scan { animation: scanAnim 6s linear infinite; }
+    @keyframes pulseAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     @keyframes blinkAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    @keyframes scanAnim { 0% { transform: translateY(-20px); opacity: 0; } 15% { opacity: 0.5; } 85% { opacity: 0.5; } 100% { transform: translateY(330px); opacity: 0; } }
+    @keyframes scanAnim { 0% { transform: translateY(-20px); opacity: 0; } 12% { opacity: 0.55; } 88% { opacity: 0.55; } 100% { transform: translateY(370px); opacity: 0; } }
   </style>
 
-  <!-- Base Canvas & Grid -->
+  <!-- Canvas, Ambient Orbs, Particles & Scanline -->
   <g clip-path="url(#cardClip)">
-    <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#bgGrad)"/>
-    <rect x="2" y="2" width="1196" height="316" fill="url(#grid)"/>
-    <circle cx="190" cy="60" r="260" fill="url(#orbViolet)"/>
-    <circle cx="1020" cy="180" r="240" fill="url(#orbCyan)"/>
-    <!-- Subtle HUD Scanline -->
-    <rect class="scan" x="0" y="0" width="1200" height="2" fill="url(#neonMain)" opacity="0.35"/>
+    <rect x="2" y="2" width="1196" height="356" rx="24" fill="url(#bgGrad)"/>
+    <rect x="2" y="2" width="1196" height="356" fill="url(#grid)"/>
+    <circle cx="170" cy="65" r="280" fill="url(#orbViolet)"/>
+    <circle cx="1010" cy="185" r="250" fill="url(#orbCyan)"/>
+    <circle cx="520" cy="340" r="220" fill="url(#orbPink)"/>
+    <circle cx="130" cy="82" r="2.2" fill="#00D4FF" opacity="0.55"><animate attributeName="cy" values="82;68;82" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="6s" repeatCount="indefinite"/></circle><circle cx="310" cy="48" r="1.8" fill="#A855F7" opacity="0.55"><animate attributeName="cy" values="48;34;48" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="8s" repeatCount="indefinite"/></circle><circle cx="520" cy="96" r="2.0" fill="#FF2D78" opacity="0.55"><animate attributeName="cy" values="96;82;96" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="7s" repeatCount="indefinite"/></circle><circle cx="710" cy="52" r="2.5" fill="#00D4FF" opacity="0.55"><animate attributeName="cy" values="52;38;52" dur="9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="9s" repeatCount="indefinite"/></circle><circle cx="860" cy="128" r="1.8" fill="#FFB700" opacity="0.55"><animate attributeName="cy" values="128;114;128" dur="6.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="6.5s" repeatCount="indefinite"/></circle><circle cx="240" cy="290" r="2.0" fill="#A855F7" opacity="0.55"><animate attributeName="cy" values="290;276;290" dur="7.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="7.5s" repeatCount="indefinite"/></circle><circle cx="680" cy="310" r="2.2" fill="#00D4FF" opacity="0.55"><animate attributeName="cy" values="310;296;310" dur="8.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="8.5s" repeatCount="indefinite"/></circle><circle cx="890" cy="295" r="1.7" fill="#FF2D78" opacity="0.55"><animate attributeName="cy" values="295;281;295" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.85;0.2" dur="6s" repeatCount="indefinite"/></circle>
+    <rect class="scan" x="0" y="0" width="1200" height="2.5" fill="url(#neonMain)" opacity="0.4"/>
   </g>
 
-  <!-- Outer Neon Border & HUD Corner Brackets -->
-  <rect x="2" y="2" width="1196" height="316" rx="22" stroke="url(#borderGlow)" stroke-width="1.5"/>
-  <path d="M 26 2 L 60 2 M 2 26 L 2 60" stroke="#00D4FF" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 1140 2 L 1174 2 M 1198 26 L 1198 60" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 26 318 L 60 318 M 2 260 L 2 294" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M 1140 318 L 1174 318 M 1198 260 L 1198 294" stroke="#FF2D78" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Outer Neon Frame & Corner Reticles -->
+  <rect x="2" y="2" width="1196" height="356" rx="24" stroke="url(#borderGlow)" stroke-width="1.6"/>
+  <path d="M 28 2 L 68 2 M 2 28 L 2 68" stroke="#00D4FF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 1132 2 L 1172 2 M 1198 28 L 1198 68" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 28 358 L 68 358 M 2 292 L 2 332" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 1132 358 L 1172 358 M 1198 292 L 1198 332" stroke="#FF2D78" stroke-width="2.5" stroke-linecap="round"/>
 
-  <!-- Top Telemetry Bar -->
-  <rect x="44" y="30" width="320" height="28" rx="14" fill="#0C0F22" stroke="#7C3AED" stroke-opacity="0.4"/>
-  <text x="62" y="48" class="mono" font-size="11.5" fill="#C084FC" letter-spacing="1.6">SYS.ID // AYAAN.KHALIFA · VNSGU</text>
+  <!-- Top Telemetry Chips -->
+  <rect x="44" y="28" width="308" height="28" rx="14" fill="#0C0F22" stroke="#7C3AED" stroke-opacity="0.45"/>
+  <text x="62" y="46" class="mono" font-size="11" fill="#C084FC" letter-spacing="1.6">SYS.ID // AYAAN.KHALIFA · VNSGU</text>
 
-  <rect x="380" y="30" width="272" height="28" rx="14" fill="#071A1B" stroke="#10B981" stroke-opacity="0.45"/>
-  <circle cx="399" cy="44" r="4.5" fill="#10B981" class="pulse" filter="url(#glow)"/>
-  <text x="413" y="48" class="mono" font-size="11" fill="#6EE7B7" letter-spacing="1">ONLINE · OPEN TO WORK &amp; COLLAB</text>
+  <rect x="366" y="28" width="256" height="28" rx="14" fill="#071A1B" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="384" cy="42" r="4.5" fill="#10B981" class="pulse" filter="url(#glow)"/>
+  <text x="398" y="46" class="mono" font-size="10.8" fill="#6EE7B7" letter-spacing="0.9">ONLINE · AVAILABLE FOR HIRE</text>
+
+  <rect x="636" y="28" width="218" height="28" rx="14" fill="#0B0F24" stroke="#00D4FF" stroke-opacity="0.38"/>
+  <text x="745" y="46" text-anchor="middle" class="mono" font-size="10.5" fill="#38BDF8" letter-spacing="1">27 REPOS · 10 LIVE · 6.1 MB</text>
 
   <!-- Hero Identity -->
-  <text x="46" y="130" class="disp" font-size="60" font-weight="800" letter-spacing="-1.5" fill="url(#titleGrad)" filter="url(#glow)">Ayaan Khalifa</text>
-  <text x="48" y="168" class="disp" font-size="21" font-weight="600" fill="#EEF2FF">Full-Stack Developer &amp; <tspan fill="#00D4FF">Agentic AI Engineer</tspan></text>
-  <text x="48" y="198" class="mono" font-size="13.5" fill="#8892B4">Architecting React/PHP/Python ecosystems &amp; autonomous AI agents (Jarvis · EDITH) · Gujarat, IN</text>
+  <text x="46" y="128" class="disp" font-size="64" font-weight="800" letter-spacing="-1.8" fill="url(#titleGrad)" filter="url(#glow)">Ayaan Khalifa</text>
+  <text x="48" y="168" class="disp" font-size="22" font-weight="600" fill="#EEF2FF">Full-Stack Architect &amp; <tspan fill="#00D4FF">Agentic AI Engineer</tspan></text>
+  <text x="48" y="198" class="mono" font-size="13" fill="#8892B4">Crafting scalable React/PHP/Python platforms &amp; autonomous AI agents (Jarvis · EDITH) · Gujarat, IN</text>
 
-  <!-- Interactive-style Terminal Command Readout -->
-  <rect x="46" y="226" width="760" height="58" rx="12" fill="#050712" stroke="#7C3AED" stroke-opacity="0.35"/>
-  <circle cx="68" cy="244" r="4" fill="#FF2D78"/>
-  <circle cx="82" cy="244" r="4" fill="#FFB700"/>
-  <circle cx="96" cy="244" r="4" fill="#10B981"/>
-  <text x="114" y="248" class="mono" font-size="10.5" fill="#64748B">jarvis-core — zsh — 27 repos · 10 live deployments</text>
-  <text x="64" y="271" class="mono" font-size="13.5" fill="#C084FC">&gt; <tspan fill="#EEF2FF">ayaankhalifa.deploy(</tspan><tspan fill="#00D4FF">"React · Python · PHP · FastAPI · LLMs"</tspan><tspan fill="#EEF2FF">)</tspan></text>
-  <rect x="576" y="259" width="8" height="14" rx="1.5" fill="#00D4FF" class="blink"/>
+  <!-- Live Boot Console -->
+  <rect x="46" y="220" width="796" height="106" rx="14" fill="#050713" stroke="#7C3AED" stroke-opacity="0.38"/>
+  <rect x="46" y="220" width="796" height="24" rx="14" fill="#0B0F23"/>
+  <circle cx="66" cy="232" r="4" fill="#FF2D78"/>
+  <circle cx="80" cy="232" r="4" fill="#FFB700"/>
+  <circle cx="94" cy="232" r="4" fill="#10B981"/>
+  <text x="114" y="236" class="mono" font-size="10" fill="#64748B">jarvis-hud — zsh — mission-control</text>
+
+  <g clip-path="url(#typeClip1)">
+    <text x="64" y="264" class="mono" font-size="13" fill="#C084FC">&gt; <tspan fill="#EEF2FF">jarvis.boot(</tspan><tspan fill="#00D4FF">"React 18 · Python · PHP · FastAPI · LLMs · Supabase"</tspan><tspan fill="#EEF2FF">)</tspan></text>
+  </g>
+  <text x="64" y="287" class="mono" font-size="12" fill="#6EE7B7">[✓] Neural orchestration online · 10 production apps live on Vercel &amp; Web</text>
+  <text x="64" y="309" class="mono" font-size="12" fill="#8892B4">[→] Ready to build full-stack ecosystems &amp; intelligent automation</text>
+  <rect x="524" y="297" width="8" height="14" rx="1.5" fill="#00D4FF" class="blink"/>
 
   <!-- Right Orbital JARVIS Neural Core -->
-  <g transform="translate(1015, 164)">
-    <circle cx="0" cy="0" r="108" stroke="#7C3AED" stroke-opacity="0.22" stroke-width="1"/>
-    <circle cx="0" cy="0" r="96" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="16 10 4 10">
+  <g transform="translate(1020, 178)">
+    <circle cx="0" cy="0" r="122" stroke="#7C3AED" stroke-opacity="0.2" stroke-width="1"/>
+    <circle cx="0" cy="0" r="108" stroke="#00D4FF" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="18 10 4 10">
       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="76" stroke="#A855F7" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="45 18 12 18">
+    <circle cx="0" cy="0" r="85" stroke="#A855F7" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="48 18 12 18">
       <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="12s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="0" cy="0" r="54" stroke="#FF2D78" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 8">
-      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="9s" repeatCount="indefinite"/>
+    <circle cx="0" cy="0" r="61" stroke="#FF2D78" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="8 8">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite"/>
     </circle>
 
     <!-- Orbiting Satellites -->
     <g>
       <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="10s" repeatCount="indefinite"/>
-      <circle cx="96" cy="0" r="5" fill="#00D4FF" filter="url(#glow)"/>
-      <circle cx="-96" cy="0" r="4" fill="#FF2D78" filter="url(#glow)"/>
+      <circle cx="108" cy="0" r="5" fill="#00D4FF" filter="url(#glow)"/>
+      <circle cx="-108" cy="0" r="4" fill="#FF2D78" filter="url(#glow)"/>
     </g>
     <g>
       <animateTransform attributeName="transform" type="rotate" from="180 0 0" to="-180 0 0" dur="7s" repeatCount="indefinite"/>
-      <circle cx="0" cy="-76" r="4.5" fill="#FFB700" filter="url(#glow)"/>
+      <circle cx="0" cy="-85" r="4.5" fill="#FFB700" filter="url(#glow)"/>
+      <circle cx="0" cy="85" r="3.5" fill="#10B981" filter="url(#glow)"/>
     </g>
 
-    <!-- Core Emblem -->
-    <circle cx="0" cy="0" r="38" fill="#0C0F22" stroke="url(#neonMain)" stroke-width="2"/>
-    <text x="0" y="6" text-anchor="middle" class="mono" font-size="20" font-weight="700" fill="#EEF2FF">&lt;AK/&gt;</text>
-    <text x="0" y="128" text-anchor="middle" class="mono" font-size="10.5" fill="#8892B4" letter-spacing="2">NEURAL CORE v2.6</text>
+    <circle cx="0" cy="0" r="42" fill="#0C0F22" stroke="url(#neonMain)" stroke-width="2.2"/>
+    <text x="0" y="7" text-anchor="middle" class="mono" font-size="22" font-weight="700" fill="#EEF2FF">&lt;AK/&gt;</text>
+    <text x="0" y="142" text-anchor="middle" class="mono" font-size="10" fill="#8892B4" letter-spacing="2.2">JARVIS CORE v2.6</text>
   </g>
 </svg>
