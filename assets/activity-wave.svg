@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 195" width="1200" height="195" fill="none">
+  <defs>
+    <linearGradient id="waveBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050712"/>
+      <stop offset="100%" stop-color="#0A0E21"/>
+    </linearGradient>
+    <linearGradient id="waveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="50%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#FF2D78"/>
+    </linearGradient>
+    <linearGradient id="waveArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#7C3AED" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#04050D" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wGlow" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+  </style>
+
+  <rect x="2" y="2" width="1196" height="191" rx="20" fill="url(#waveBg)" stroke="#7C3AED" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="28" y="30" class="mono" font-size="11.5" font-weight="700" fill="#EEF2FF" letter-spacing="1.6">SHIP VELOCITY WAVEFORM</text>
+  <text x="1172" y="30" text-anchor="end" class="mono" font-size="10.5" fill="#00D4FF">AUTO-SYNCED · 2026-12-04 14:41 UTC</text>
+
+  <line x1="40" y1="142" x2="1160" y2="142" stroke="#1E2342" stroke-width="1"/>
+  <path d="M 56.0 134.0 C 105.5 134.0, 105.5 134.0, 154.9 134.0 C 204.4 134.0, 204.4 134.0, 253.8 134.0 C 303.3 134.0, 303.3 56.0, 352.7 56.0 C 402.2 56.0, 402.2 95.0, 451.6 95.0 C 501.1 95.0, 501.1 134.0, 550.5 134.0 C 600.0 134.0, 600.0 124.2, 649.5 124.2 C 698.9 124.2, 698.9 121.0, 748.4 121.0 C 797.8 121.0, 797.8 85.2, 847.3 85.2 C 896.7 85.2, 896.7 108.0, 946.2 108.0 C 995.6 108.0, 995.6 124.2, 1045.1 124.2 C 1094.5 124.2, 1094.5 114.5, 1144.0 114.5 L 1144.0 142 L 56.0 142 Z" fill="url(#waveArea)"/>
+  <path d="M 56.0 134.0 C 105.5 134.0, 105.5 134.0, 154.9 134.0 C 204.4 134.0, 204.4 134.0, 253.8 134.0 C 303.3 134.0, 303.3 56.0, 352.7 56.0 C 402.2 56.0, 402.2 95.0, 451.6 95.0 C 501.1 95.0, 501.1 134.0, 550.5 134.0 C 600.0 134.0, 600.0 124.2, 649.5 124.2 C 698.9 124.2, 698.9 121.0, 748.4 121.0 C 797.8 121.0, 797.8 85.2, 847.3 85.2 C 896.7 85.2, 896.7 108.0, 946.2 108.0 C 995.6 108.0, 995.6 124.2, 1045.1 124.2 C 1094.5 124.2, 1094.5 114.5, 1144.0 114.5" stroke="url(#waveStroke)" stroke-width="3" stroke-linecap="round" filter="url(#wGlow)"/>
+
+  <!-- Traveling Signal Pulse -->
+  <circle r="5" fill="#EEF2FF" filter="url(#wGlow)">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M 56.0 134.0 C 105.5 134.0, 105.5 134.0, 154.9 134.0 C 204.4 134.0, 204.4 134.0, 253.8 134.0 C 303.3 134.0, 303.3 56.0, 352.7 56.0 C 402.2 56.0, 402.2 95.0, 451.6 95.0 C 501.1 95.0, 501.1 134.0, 550.5 134.0 C 600.0 134.0, 600.0 124.2, 649.5 124.2 C 698.9 124.2, 698.9 121.0, 748.4 121.0 C 797.8 121.0, 797.8 85.2, 847.3 85.2 C 896.7 85.2, 896.7 108.0, 946.2 108.0 C 995.6 108.0, 995.6 124.2, 1045.1 124.2 C 1094.5 124.2, 1094.5 114.5, 1144.0 114.5"/>
+  </circle>
+
+  <text x="56.0" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">JAN</text><text x="154.9" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">FEB</text><text x="253.8" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">MAR</text><circle cx="352.7" cy="56.0" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="352.7" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">APR</text><circle cx="451.6" cy="95.0" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="451.6" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">MAY</text><text x="550.5" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">JUN</text><circle cx="649.5" cy="124.2" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="649.5" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">JUL</text><circle cx="748.4" cy="121.0" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="748.4" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">AUG</text><circle cx="847.3" cy="85.2" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="847.3" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">SEP</text><circle cx="946.2" cy="108.0" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="946.2" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">OCT</text><circle cx="1045.1" cy="124.2" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="1045.1" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">NOV</text><circle cx="1144.0" cy="114.5" r="3.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><text x="1144.0" y="156" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">DEC</text>
+
+  <text x="28" y="180" class="mono" font-size="9.5" fill="#8892B4">JARVIS TELEMETRY ENGINE · GITHUB ACTIONS CRON (6H)</text>
+  <text x="1172" y="180" text-anchor="end" class="mono" font-size="9.5" fill="#C084FC">AYAANKHALIFA.GITHUB.IO/PORTFOLIO</text>
+</svg>

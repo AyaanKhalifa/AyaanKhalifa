@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060814"/>
+      <stop offset="100%" stop-color="#0C0F22"/>
+    </linearGradient>
+    <linearGradient id="radarFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#00D4FF"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+    .disp { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+
+  <!-- Card 1: Agentic AI Core -->
+  <rect x="2" y="2" width="384" height="316" rx="20" fill="url(#cardBg)" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="26" y="34" class="mono" font-size="12" font-weight="700" fill="#C084FC" letter-spacing="1.6">01 // AGENTIC AI PIPELINE</text>
+  <text x="26" y="54" class="mono" font-size="10.5" fill="#64748B">JARVIS &amp; EDITH MULTI-AGENT ARCHITECTURE</text>
+
+  <!-- Animated Node Flow -->
+  <path id="aiFlow1" d="M 94 114 C 145 114, 145 154, 194 154" stroke="url(#flowGrad)" stroke-width="2" stroke-opacity="0.55"/>
+  <path id="aiFlow2" d="M 94 196 C 145 196, 145 154, 194 154" stroke="#FF2D78" stroke-width="2" stroke-opacity="0.45"/>
+  <path id="aiFlow3" d="M 274 154 L 320 154" stroke="#00D4FF" stroke-width="2" stroke-opacity="0.65"/>
+
+  <circle r="4" fill="#00D4FF">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 94 114 C 145 114, 145 154, 194 154"/>
+  </circle>
+  <circle r="4" fill="#FF2D78">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 94 196 C 145 196, 145 154, 194 154"/>
+  </circle>
+  <circle r="4" fill="#10B981">
+    <animateMotion dur="1.6s" repeatCount="indefinite" path="M 274 154 L 320 154"/>
+  </circle>
+
+  <rect x="26" y="92" width="76" height="44" rx="10" fill="#0C0F22" stroke="#7C3AED" stroke-opacity="0.5"/>
+  <text x="64" y="112" text-anchor="middle" class="mono" font-size="10" fill="#EEF2FF">PROMPT</text>
+  <text x="64" y="126" text-anchor="middle" class="mono" font-size="9" fill="#A855F7">VOICE/TXT</text>
+
+  <rect x="26" y="174" width="76" height="44" rx="10" fill="#0C0F22" stroke="#FF2D78" stroke-opacity="0.5"/>
+  <text x="64" y="194" text-anchor="middle" class="mono" font-size="10" fill="#EEF2FF">RAG DB</text>
+  <text x="64" y="208" text-anchor="middle" class="mono" font-size="9" fill="#FB7185">CONTEXT</text>
+
+  <rect x="184" y="124" width="96" height="60" rx="14" fill="#121633" stroke="#00D4FF" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="232" y="150" text-anchor="middle" class="disp" font-size="13" font-weight="700" fill="#00D4FF">JARVIS</text>
+  <text x="232" y="168" text-anchor="middle" class="mono" font-size="9.5" fill="#8892B4">LLM AGENT</text>
+
+  <rect x="316" y="128" width="52" height="52" rx="12" fill="#071E1B" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="342" y="152" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6EE7B7">ACT</text>
+  <text x="342" y="166" text-anchor="middle" class="mono" font-size="8.5" fill="#10B981">API/OS</text>
+
+  <rect x="26" y="246" width="336" height="48" rx="10" fill="#080A18" stroke="#7C3AED" stroke-opacity="0.25"/>
+  <text x="40" y="267" class="mono" font-size="10.5" fill="#00D4FF">Python · FastAPI · OpenAI · LangChain · Prompt Chaining</text>
+  <text x="40" y="284" class="mono" font-size="10" fill="#8892B4">Autonomous workflows, tool calling &amp; real-time web ops</text>
+
+  <!-- Card 2: Full-Stack Ecosystem -->
+  <rect x="404" y="2" width="388" height="316" rx="20" fill="url(#cardBg)" stroke="#00D4FF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="428" y="34" class="mono" font-size="12" font-weight="700" fill="#00D4FF" letter-spacing="1.6">02 // FULL-STACK MATRIX</text>
+  <text x="428" y="54" class="mono" font-size="10.5" fill="#64748B">PRODUCTION WEB &amp; CROSS-PLATFORM STACK</text>
+
+  <rect x="428" y="76" width="340" height="66" rx="12" fill="#0B0E20" stroke="#00D4FF" stroke-opacity="0.3"/>
+  <text x="444" y="98" class="mono" font-size="10" font-weight="700" fill="#00D4FF" letter-spacing="1.4">CLIENT LAYER</text>
+  <text x="444" y="122" class="disp" font-size="13.5" font-weight="600" fill="#EEF2FF">React 18 · TypeScript · Tailwind · Framer · GSAP</text>
+
+  <rect x="428" y="154" width="340" height="66" rx="12" fill="#0B0E20" stroke="#A855F7" stroke-opacity="0.3"/>
+  <text x="444" y="176" class="mono" font-size="10" font-weight="700" fill="#C084FC" letter-spacing="1.4">BACKEND &amp; APIS</text>
+  <text x="444" y="200" class="disp" font-size="13.5" font-weight="600" fill="#EEF2FF">PHP · Node.js · Python FastAPI · REST · Vite</text>
+
+  <rect x="428" y="232" width="340" height="66" rx="12" fill="#0B0E20" stroke="#FFB700" stroke-opacity="0.3"/>
+  <text x="444" y="254" class="mono" font-size="10" font-weight="700" fill="#FFB700" letter-spacing="1.4">DATA &amp; MOBILE</text>
+  <text x="444" y="278" class="disp" font-size="13.5" font-weight="600" fill="#EEF2FF">Firebase · Supabase · MySQL · MongoDB · Flutter</text>
+
+  <!-- Card 3: Skill Radar -->
+  <rect x="810" y="2" width="388" height="316" rx="20" fill="url(#cardBg)" stroke="#FF2D78" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="834" y="34" class="mono" font-size="12" font-weight="700" fill="#FB7185" letter-spacing="1.6">03 // CAPABILITY RADAR</text>
+  <text x="834" y="54" class="mono" font-size="10.5" fill="#64748B">CORE ENGINEERING PROFICIENCY</text>
+
+  <polygon points="1000.0,147.9 1028.6,168.7 1017.7,202.4 982.3,202.4 971.4,168.7" fill="none" stroke="#7C3AED" stroke-opacity="0.25" stroke-width="1"/><polygon points="1000.0,122.1 1053.2,160.7 1032.9,223.2 967.1,223.2 946.8,160.7" fill="none" stroke="#7C3AED" stroke-opacity="0.25" stroke-width="1"/><polygon points="1000.0,92.0 1081.8,151.4 1050.5,247.6 949.5,247.6 918.2,151.4" fill="none" stroke="#7C3AED" stroke-opacity="0.25" stroke-width="1"/>
+  <line x1="1000" y1="178" x2="1000.0" y2="92.0" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="1081.8" y2="151.4" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="1050.5" y2="247.6" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="949.5" y2="247.6" stroke="#7C3AED" stroke-opacity="0.25"/><line x1="1000" y1="178" x2="918.2" y2="151.4" stroke="#7C3AED" stroke-opacity="0.25"/>
+  <!-- Animated Radar Sweep Line -->
+  <line x1="1000" y1="178" x2="1000" y2="92" stroke="#00D4FF" stroke-width="2" stroke-opacity="0.65">
+    <animateTransform attributeName="transform" type="rotate" from="0 1000 178" to="360 1000 178" dur="6s" repeatCount="indefinite"/>
+  </line>
+  <polygon points="1000.0,96.3 1075.2,153.6 1045.5,240.6 956.5,237.8 936.2,157.3" fill="url(#radarFill)" stroke="#00D4FF" stroke-width="2"/>
+  <circle cx="1000.0" cy="96.3" r="4.5" fill="#00D4FF" stroke="#04050D" stroke-width="1.5"/><circle cx="1075.2" cy="153.6" r="4.5" fill="#A855F7" stroke="#04050D" stroke-width="1.5"/><circle cx="1045.5" cy="240.6" r="4.5" fill="#C084FC" stroke="#04050D" stroke-width="1.5"/><circle cx="956.5" cy="237.8" r="4.5" fill="#FFB700" stroke="#04050D" stroke-width="1.5"/><circle cx="936.2" cy="157.3" r="4.5" fill="#FF2D78" stroke="#04050D" stroke-width="1.5"/>
+  <text x="1000.0" y="70.0" text-anchor="middle" class="mono" font-size="10.5" fill="#EEF2FF">React / UI</text><text x="1000.0" y="83.0" text-anchor="middle" class="mono" font-size="9.5" fill="#00D4FF">95%</text><text x="1102.1" y="144.6" text-anchor="start" class="mono" font-size="10.5" fill="#EEF2FF">Prompt AI</text><text x="1102.1" y="157.6" text-anchor="start" class="mono" font-size="9.5" fill="#A855F7">92%</text><text x="1058.5" y="265.4" text-anchor="start" class="mono" font-size="10.5" fill="#EEF2FF">Python/PHP</text><text x="1058.5" y="278.4" text-anchor="start" class="mono" font-size="9.5" fill="#C084FC">90%</text><text x="941.5" y="265.4" text-anchor="end" class="mono" font-size="10.5" fill="#EEF2FF">Databases</text><text x="941.5" y="278.4" text-anchor="end" class="mono" font-size="9.5" fill="#FFB700">86%</text><text x="897.9" y="144.6" text-anchor="end" class="mono" font-size="10.5" fill="#EEF2FF">Dart / Apps</text><text x="897.9" y="157.6" text-anchor="end" class="mono" font-size="9.5" fill="#FF2D78">78%</text>
+</svg>
