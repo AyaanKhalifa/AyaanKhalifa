@@ -88,7 +88,7 @@
   <text x="408" y="46" class="mono" font-size="10.8" fill="#6EE7B7" letter-spacing="0.9">ONLINE · AVAILABLE FOR HIRE</text>
 
   <rect x="646" y="28" width="218" height="28" rx="14" fill="#0B0F24" stroke="#00D4FF" stroke-opacity="0.38"/>
-  <text x="755" y="46" text-anchor="middle" class="mono" font-size="10.5" fill="#38BDF8" letter-spacing="1">27 REPOS · 10 LIVE · 6.1 MB</text>
+  <text x="755" y="46" text-anchor="middle" class="mono" font-size="10.5" fill="#38BDF8" letter-spacing="1">27 REPOS · 10 LIVE · 6.4 MB</text>
 
   <!-- Hero Identity -->
   <text x="46" y="128" class="disp" font-size="64" font-weight="800" letter-spacing="-1.8" fill="url(#titleGrad)" filter="url(#glow)">Ayaan Khalifa</text>
