@@ -954,73 +954,161 @@ def render_mission_timeline() -> str:
 
 
 def render_page_builder_sim(data: dict[str, Any]) -> str:
-    """Render an animated 10s multi-cursor page-building studio simulation SVG."""
+    """Render a 'Swarming Cursors Turn This Portfolio Into a Show' (1200x560) SVG reveal."""
     repo_count = data["public_repos"]
     live_count = data["live_apps_count"]
 
-    def cursor_sprite(label: str, color: str, values: str, key_times: str) -> str:
-        pw = max(66, int(len(label) * 6.8 + 18))
+    def swarm_cursor(
+        values: str,
+        key_times: str,
+        color: str = "#FFFFFF",
+        label: str | None = None,
+        dur: str = "11s",
+    ) -> str:
+        tag = ""
+        if label:
+            pw = max(54, int(len(label) * 6.6 + 16))
+            tag = (
+                f'<rect x="11" y="13" width="{pw}" height="19" rx="9.5" fill="#070A18" fill-opacity="0.94" stroke="{color}" stroke-width="1.2"/>'
+                f'<text x="{11 + pw / 2:.1f}" y="25.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="{color}">{esc(label)}</text>'
+            )
         return (
             f'<g>'
-            f'<animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" '
+            f'<animateTransform attributeName="transform" type="translate" dur="{dur}" repeatCount="indefinite" '
             f'calcMode="linear" values="{values}" keyTimes="{key_times}"/>'
-            f'<path d="M 0 0 L 0 18 L 4.8 14 L 8.6 21 L 11.2 19.7 L 7.4 12.6 L 13.5 12.2 Z" '
-            f'fill="{color}" stroke="#04050D" stroke-width="1.4" stroke-linejoin="round"/>'
-            f'<rect x="12" y="14" width="{pw}" height="21" rx="10.5" fill="#070A18" fill-opacity="0.95" stroke="{color}" stroke-width="1.2"/>'
-            f'<text x="{12 + pw / 2:.1f}" y="28" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#EEF2FF">{esc(label)}</text>'
+            f'<path d="M 0 0 L 0 16 L 4.3 12.4 L 7.6 18.8 L 10.0 17.6 L 6.6 11.2 L 12.2 10.8 Z" '
+            f'fill="#FFFFFF" stroke="#04050D" stroke-width="1.4" stroke-linejoin="round"/>'
+            f'{tag}'
             f'</g>'
         )
 
-    # Synchronized 10s build loop:
-    # 0.00-0.25: UI Bot drags Navbar (228,84 -> 1152,136)
-    # 0.16-0.50: Ayaan Dev builds Hero Card + types title + clicks CTA
-    # 0.36-0.72: Jarvis AI builds Analytics & Code Bento + animated bars
-    # 0.72-0.90: All 3 converge & deploy live! 0.90-1.00: reset
-    c_ui = cursor_sprite(
-        "UI · Bot",
-        "#A855F7",
-        "108,116; 228,84; 1152,136; 1152,136; 960,110; 1085,110; 1085,110; 108,116",
-        "0; 0.08; 0.22; 0.32; 0.60; 0.76; 0.90; 1",
-    )
-    c_dev = cursor_sprite(
-        "Ayaan · Dev",
-        "#00D4FF",
-        "108,166; 108,166; 228,156; 698,374; 320,232; 300,336; 1060,118; 1060,118; 108,166",
-        "0; 0.14; 0.22; 0.34; 0.42; 0.50; 0.74; 0.90; 1",
-    )
-    c_ai = cursor_sprite(
-        "Jarvis · AI",
-        "#FF2D78",
-        "108,266; 108,266; 718,156; 1152,374; 845,255; 1045,235; 1105,114; 1105,114; 108,266",
-        "0; 0.32; 0.42; 0.54; 0.62; 0.70; 0.78; 0.90; 1",
-    )
+    def corner_handles(x: int, y: int, w: int, h: int, color: str, t_start: str, t_end: str) -> str:
+        t_in = f"{float(t_start) + 0.01:.2f}"
+        t_out = f"{float(t_end) + 0.01:.2f}"
+        pts = [(x - 3, y - 3), (x + w - 3, y - 3), (x - 3, y + h - 3), (x + w - 3, y + h - 3)]
+        rects = "".join(
+            f'<rect x="{px}" y="{py}" width="6" height="6" rx="1" fill="#FFFFFF" stroke="{color}" stroke-width="1.3"/>'
+            for px, py in pts
+        )
+        return (
+            f'<g opacity="0">'
+            f'<animate attributeName="opacity" dur="11s" repeatCount="indefinite" '
+            f'values="0;0;1;1;0;0" keyTimes="0;{t_start};{t_in};{t_end};{t_out};1"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" stroke="{color}" stroke-width="1.4" stroke-dasharray="5 4"/>'
+            f'{rects}'
+            f'</g>'
+        )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" fill="none">
+    # 10-Cursor Swarm Choreography across 11s loop:
+    # 0.00-0.18: Sweeping red/cyan Figma alignment guides + Navbar build
+    # 0.14-0.36: Hero Headline + Bio + Stats assembled
+    # 0.28-0.60: 2x2 Project Bento Cards (HEYO, Jarvis AI, Habibi Airways, Royale Vista) dragged & filled
+    # 0.54-0.80: Tech Stack Badges popped one-by-one + Footer CTA
+    # 0.80-0.93: Assembled showpiece glow & hover -> 0.93-1.00 clean reset
+    cursors = [
+        swarm_cursor(
+            "-30,40; 110,44; 1090,44; 760,115; 340,120; 340,480; 600,522; 600,522; -30,40",
+            "0; 0.06; 0.16; 0.28; 0.42; 0.65; 0.82; 0.93; 1",
+            "#00D4FF",
+            "Ayaan",
+        ),
+        swarm_cursor(
+            "1230,90; 620,108; 110,122; 590,122; 620,210; 1090,310; 940,468; 940,468; 1230,90",
+            "0; 0.10; 0.18; 0.30; 0.40; 0.56; 0.76; 0.93; 1",
+            "#A855F7",
+            "Jarvis",
+        ),
+        swarm_cursor(
+            "-30,280; 110,192; 586,312; 110,334; 586,448; 280,468; 210,250; 210,250; -30,280",
+            "0; 0.22; 0.38; 0.44; 0.58; 0.72; 0.84; 0.93; 1",
+            "#FF2D78",
+            "UI.tsx",
+        ),
+        swarm_cursor(
+            "1230,260; 614,192; 1090,312; 614,334; 1090,448; 810,468; 880,250; 880,250; 1230,260",
+            "0; 0.24; 0.40; 0.46; 0.60; 0.74; 0.84; 0.93; 1",
+            "#FFB700",
+            "API.py",
+        ),
+        # 6 pure swarm helper cursors darting across cards & popping badges
+        swarm_cursor("-20,160; 240,50; 480,50; 260,240; 175,470; 420,470; 360,380; -20,160", "0; 0.08; 0.18; 0.34; 0.58; 0.72; 0.88; 1"),
+        swarm_cursor("1220,140; 980,50; 820,240; 530,470; 680,470; 910,380; 1220,140", "0; 0.12; 0.36; 0.60; 0.74; 0.88; 1"),
+        swarm_cursor("260,-20; 300,115; 450,240; 450,380; 790,470; 510,520; 260,-20", "0; 0.20; 0.36; 0.50; 0.68; 0.86; 1"),
+        swarm_cursor("920,-20; 880,120; 720,240; 720,380; 1015,470; 740,520; 920,-20", "0; 0.22; 0.38; 0.52; 0.70; 0.86; 1"),
+        swarm_cursor("600,580; 420,390; 290,470; 605,470; 920,470; 600,580", "0; 0.46; 0.62; 0.72; 0.84; 1"),
+        swarm_cursor("1220,490; 1020,390; 845,470; 530,470; 200,470; 1220,490", "0; 0.48; 0.64; 0.74; 0.84; 1"),
+    ]
+
+    badges = [
+        ("React 18", "#00D4FF", 110, 0.56),
+        ("Python", "#38BDF8", 204, 0.58),
+        ("PHP", "#A855F7", 288, 0.60),
+        ("TypeScript", "#60A5FA", 356, 0.62),
+        ("FastAPI", "#10B981", 464, 0.64),
+        ("Firebase", "#FFB700", 554, 0.66),
+        ("Supabase", "#34D399", 648, 0.68),
+        ("MySQL", "#C084FC", 746, 0.70),
+        ("Tailwind", "#22D3EE", 826, 0.72),
+        ("Agentic AI", "#FF2D78", 920, 0.74),
+        ("LLMs", "#F472B6", 1028, 0.76),
+    ]
+    badges_svg = []
+    for bname, bcolor, bx, bt in badges:
+        bw = max(62, int(len(bname) * 7.2 + 22))
+        bt_in = f"{bt + 0.03:.2f}"
+        badges_svg.append(
+            f'<g opacity="0">'
+            f'<animate attributeName="opacity" dur="11s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;{bt:.2f};{bt_in};0.93;1"/>'
+            f'<rect x="{bx}" y="458" width="{bw}" height="28" rx="14" fill="#0B1024" stroke="{bcolor}" stroke-opacity="0.55"/>'
+            f'<text x="{bx + bw / 2:.1f}" y="476" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="{bcolor}">{esc(bname)}</text>'
+            f'</g>'
+        )
+
+    cards_spec = [
+        (110, 192, "HEYO Platform", "Privacy-first social intro app", "React 18 · Supabase", "#00D4FF", "0.26", "0.38"),
+        (614, 192, "Jarvis AI Core", "Autonomous agent & RAG tools", "Python · FastAPI · LLMs", "#A855F7", "0.28", "0.40"),
+        (110, 326, "Habibi Airways", "Live seat map & booking engine", "React · Firebase · Node", "#FF2D78", "0.42", "0.56"),
+        (614, 326, "Royale Vista HMS", "Full-stack hotel analytics suite", "PHP · React · MySQL", "#FFB700", "0.44", "0.58"),
+    ]
+    cards_svg = []
+    for cx, cy, ctitle, cdesc, ctech, ccolor, ts, te in cards_spec:
+        ts_fill = f"{float(ts) + 0.08:.2f}"
+        cards_svg.append(
+            f'{corner_handles(cx, cy, 476, 118, ccolor, ts, te)}'
+            f'<g opacity="0">'
+            f'<animate attributeName="opacity" dur="11s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;{ts};{ts_fill};0.93;1"/>'
+            f'<rect x="{cx}" y="{cy}" width="476" height="118" rx="14" fill="#0A0E22" stroke="{ccolor}" stroke-opacity="0.45"/>'
+            f'<rect x="{cx+16}" y="{cy+16}" width="118" height="86" rx="10" fill="#050814" stroke="{ccolor}" stroke-opacity="0.3"/>'
+            f'<circle cx="{cx+46}" cy="{cy+48}" r="14" fill="{ccolor}" fill-opacity="0.22" stroke="{ccolor}" stroke-opacity="0.7"/>'
+            f'<rect x="{cx+30}" y="{cy+72}" width="90" height="8" rx="4" fill="{ccolor}" fill-opacity="0.4"/>'
+            f'<rect x="{cx+30}" y="{cy+85}" width="60" height="6" rx="3" fill="#334155"/>'
+            f'<text x="{cx+152}" y="{cy+40}" class="disp" font-size="18" font-weight="800" fill="#F8FAFC">{esc(ctitle)}</text>'
+            f'<text x="{cx+152}" y="{cy+63}" class="disp" font-size="12.5" fill="#94A3B8">{esc(cdesc)}</text>'
+            f'<text x="{cx+152}" y="{cy+92}" class="mono" font-size="10.5" fill="{ccolor}">{esc(ctech)}</text>'
+            f'<text x="{cx+456}" y="{cy+92}" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#6EE7B7">LIVE ↗</text>'
+            f'</g>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" fill="none">
   <defs>
-    <linearGradient id="pbBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#04050D"/>
-      <stop offset="100%" stop-color="#0A0E22"/>
+    <linearGradient id="swBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#03040B"/>
+      <stop offset="100%" stop-color="#090D20"/>
     </linearGradient>
-    <linearGradient id="pbAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7C3AED"/>
-      <stop offset="50%" stop-color="#00D4FF"/>
-      <stop offset="100%" stop-color="#FF2D78"/>
-    </linearGradient>
-    <linearGradient id="pbCta" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="swCta" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#7C3AED"/>
       <stop offset="100%" stop-color="#00D4FF"/>
     </linearGradient>
-    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#7C3AED" fill-opacity="0.22"/>
+    <pattern id="swGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#7C3AED" stroke-opacity="0.08" stroke-width="1"/>
     </pattern>
-    <clipPath id="heroTypeClip">
-      <rect x="252" y="198" width="0" height="64">
-        <animate attributeName="width" dur="10s" repeatCount="indefinite"
-          values="0; 0; 420; 420; 0" keyTimes="0; 0.34; 0.46; 0.92; 1"/>
+    <clipPath id="heroRevealClip">
+      <rect x="110" y="96" width="0" height="82">
+        <animate attributeName="width" dur="11s" repeatCount="indefinite" values="0;0;980;980;0" keyTimes="0;0.14;0.28;0.93;1"/>
       </rect>
     </clipPath>
-    <filter id="pbGlow" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="3.5" result="b"/>
+    <filter id="swGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
@@ -1029,171 +1117,68 @@ def render_page_builder_sim(data: dict[str, Any]) -> str:
     .disp {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }}
   </style>
 
-  <!-- Studio Outer Frame -->
-  <rect x="2" y="2" width="1196" height="416" rx="22" fill="url(#pbBg)" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.5"/>
-  <rect x="204" y="64" width="972" height="332" rx="14" fill="#060916"/>
-  <rect x="204" y="64" width="972" height="332" rx="14" fill="url(#dotGrid)"/>
+  <!-- Base Dark Canvas -->
+  <rect x="2" y="2" width="1196" height="556" rx="22" fill="url(#swBg)" stroke="#7C3AED" stroke-opacity="0.4" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="556" rx="22" fill="url(#swGrid)"/>
 
-  <!-- Top IDE/Figma Studio Toolbar -->
-  <path d="M 2 24 Q 2 2 24 2 L 1176 2 Q 1198 2 1198 24 L 1198 48 L 2 48 Z" fill="#0B0F23"/>
-  <line x1="2" y1="48" x2="1198" y2="48" stroke="#7C3AED" stroke-opacity="0.28"/>
-  <circle cx="28" cy="25" r="5.5" fill="#FF2D78"/>
-  <circle cx="48" cy="25" r="5.5" fill="#FFB700"/>
-  <circle cx="68" cy="25" r="5.5" fill="#10B981"/>
-  <text x="94" y="29" class="mono" font-size="11.5" font-weight="700" fill="#EEF2FF">ayaan-studio.tsx — LIVE MULTI-CURSOR PAGE BUILDER</text>
+  <!-- Sweeping Figma Redline & Cyan Alignment Ruler Guides -->
+  <line x1="110" y1="2" x2="110" y2="2" stroke="#FF2D78" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4">
+    <animate attributeName="y2" dur="11s" repeatCount="indefinite" values="2;558;558;2" keyTimes="0;0.10;0.90;1"/>
+  </line>
+  <line x1="1090" y1="2" x2="1090" y2="2" stroke="#FF2D78" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4">
+    <animate attributeName="y2" dur="11s" repeatCount="indefinite" values="2;558;558;2" keyTimes="0;0.12;0.90;1"/>
+  </line>
+  <line x1="600" y1="2" x2="600" y2="2" stroke="#00D4FF" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4">
+    <animate attributeName="y2" dur="11s" repeatCount="indefinite" values="2;558;558;2" keyTimes="0;0.24;0.90;1"/>
+  </line>
+  <line x1="2" y1="78" x2="2" y2="78" stroke="#00D4FF" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4">
+    <animate attributeName="x2" dur="11s" repeatCount="indefinite" values="2;1198;1198;2" keyTimes="0;0.14;0.90;1"/>
+  </line>
+  <line x1="2" y1="184" x2="2" y2="184" stroke="#A855F7" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4">
+    <animate attributeName="x2" dur="11s" repeatCount="indefinite" values="2;1198;1198;2" keyTimes="0;0.26;0.90;1"/>
+  </line>
+  <line x1="2" y1="450" x2="2" y2="450" stroke="#FF2D78" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 4">
+    <animate attributeName="x2" dur="11s" repeatCount="indefinite" values="2;1198;1198;2" keyTimes="0;0.54;0.90;1"/>
+  </line>
 
-  <rect x="850" y="13" width="144" height="24" rx="12" fill="#131836" stroke="#A855F7" stroke-opacity="0.45"/>
-  <text x="922" y="28.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#C084FC">3 CURSORS ACTIVE</text>
+  <!-- Corner Telemetry Watermark -->
+  <text x="24" y="24" class="mono" font-size="10" fill="#64748B">SWARM BUILD // 10 CURSORS ASSEMBLING PORTFOLIO</text>
+  <text x="1176" y="24" text-anchor="end" class="mono" font-size="10" fill="#00D4FF">FIGMA-STYLE LIVE RENDER</text>
 
-  <rect x="1006" y="13" width="168" height="24" rx="12" fill="#071E1B" stroke="#10B981" stroke-opacity="0.5"/>
-  <circle cx="1021" cy="25" r="3.5" fill="#10B981">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="1095" y="28.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6EE7B7">AUTO-BUILD · LIVE</text>
-
-  <!-- Left Component Layers Palette -->
-  <rect x="20" y="64" width="168" height="332" rx="14" fill="#080B1A" stroke="#7C3AED" stroke-opacity="0.25"/>
-  <text x="36" y="90" class="mono" font-size="10.5" font-weight="700" fill="#8892B4" letter-spacing="1.4">COMPONENTS</text>
-
-  <rect x="32" y="104" width="144" height="34" rx="9" fill="#0F1430" stroke="#A855F7" stroke-opacity="0.45"/>
-  <text x="46" y="125" class="mono" font-size="10.5" fill="#C084FC">&lt;Navbar /&gt;</text>
-
-  <rect x="32" y="150" width="144" height="34" rx="9" fill="#0F1430" stroke="#00D4FF" stroke-opacity="0.45"/>
-  <text x="46" y="171" class="mono" font-size="10.5" fill="#38BDF8">&lt;HeroBlock /&gt;</text>
-
-  <rect x="32" y="196" width="144" height="34" rx="9" fill="#0F1430" stroke="#7C3AED" stroke-opacity="0.35"/>
-  <text x="46" y="217" class="mono" font-size="10.5" fill="#EEF2FF">&lt;DeployCTA /&gt;</text>
-
-  <rect x="32" y="242" width="144" height="34" rx="9" fill="#0F1430" stroke="#FF2D78" stroke-opacity="0.45"/>
-  <text x="46" y="263" class="mono" font-size="10.5" fill="#FB7185">&lt;LiveChart /&gt;</text>
-
-  <rect x="32" y="288" width="144" height="34" rx="9" fill="#0F1430" stroke="#FFB700" stroke-opacity="0.4"/>
-  <text x="46" y="309" class="mono" font-size="10.5" fill="#FCD34D">&lt;ShipBadge /&gt;</text>
-
-  <text x="36" y="356" class="mono" font-size="9.5" fill="#64748B">STATUS</text>
-  <text x="36" y="375" class="mono" font-size="10.5" font-weight="700" fill="#10B981">
-    Building UI...
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.74;0.75;0.94;1"/>
-  </text>
-  <text x="36" y="375" class="mono" font-size="10.5" font-weight="700" fill="#00D4FF" opacity="0">
-    ✓ Shipped Live!
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.93;1"/>
-  </text>
-
-  <!-- Canvas Blueprint Wireframe Guides -->
-  <rect x="228" y="84" width="924" height="52" rx="12" stroke="#1E2547" stroke-dasharray="6 5"/>
-  <rect x="228" y="156" width="470" height="218" rx="14" stroke="#1E2547" stroke-dasharray="6 5"/>
-  <rect x="718" y="156" width="434" height="218" rx="14" stroke="#1E2547" stroke-dasharray="6 5"/>
-
-  <!-- STEP 1: Navbar Being Drawn & Snapped by UI Bot -->
-  <rect x="228" y="84" width="0" height="52" rx="12" fill="#0D1229" stroke="#A855F7" stroke-width="1.5" stroke-dasharray="5 4" opacity="0">
-    <animate attributeName="width" dur="10s" repeatCount="indefinite" values="0;0;924;924;0" keyTimes="0;0.08;0.22;0.94;1"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.24;0.26;1"/>
-  </rect>
+  <!-- 1. Navbar Selection & Materialization -->
+  {corner_handles(110, 34, 980, 44, "#00D4FF", "0.05", "0.17")}
   <g opacity="0">
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.20;0.25;0.92;1"/>
-    <rect x="228" y="84" width="924" height="52" rx="12" fill="#0C1026" stroke="#A855F7" stroke-opacity="0.5"/>
-    <circle cx="254" cy="110" r="8" fill="url(#pbCta)"/>
-    <text x="272" y="114" class="disp" font-size="14" font-weight="800" fill="#EEF2FF">AYAAN.SYS</text>
-    <text x="580" y="114" class="mono" font-size="11" fill="#94A3B8">Home  ·  Projects  ·  Agentic AI  ·  Stack</text>
-    <rect x="1028" y="96" width="106" height="28" rx="14" fill="url(#pbCta)"/>
-    <text x="1081" y="114" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF">DEPLOY ↗</text>
+    <animate attributeName="opacity" dur="11s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.13;0.18;0.93;1"/>
+    <rect x="110" y="34" width="980" height="44" rx="12" fill="#0A0F24" stroke="#7C3AED" stroke-opacity="0.4"/>
+    <text x="132" y="61" class="disp" font-size="16" font-weight="800" fill="#FFFFFF">Ayaan<tspan fill="#00D4FF">.</tspan></text>
+    <text x="515" y="60" text-anchor="middle" class="mono" font-size="11" fill="#94A3B8">Projects   ·   Agentic AI   ·   Stack   ·   Journey</text>
+    <rect x="976" y="43" width="98" height="26" rx="13" fill="url(#swCta)"/>
+    <text x="1025" y="60" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#FFFFFF">HIRE ME</text>
   </g>
 
-  <!-- STEP 2: Hero Card Drawn & Typed by Ayaan Dev -->
-  <rect x="228" y="156" width="0" height="0" rx="14" fill="#0B1126" stroke="#00D4FF" stroke-width="1.5" stroke-dasharray="5 4" opacity="0">
-    <animate attributeName="width" dur="10s" repeatCount="indefinite" values="0;0;470;470;0" keyTimes="0;0.22;0.34;0.94;1"/>
-    <animate attributeName="height" dur="10s" repeatCount="indefinite" values="0;0;218;218;0" keyTimes="0;0.22;0.34;0.94;1"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.22;0.35;0.38;1"/>
-  </rect>
+  <!-- 2. Hero Section Selection & Typing Reveal -->
+  {corner_handles(110, 96, 980, 82, "#A855F7", "0.14", "0.29")}
+  <g clip-path="url(#heroRevealClip)">
+    <text x="112" y="132" class="disp" font-size="34" font-weight="800" fill="#FFFFFF">Ayaan Khalifa <tspan fill="#A855F7">—</tspan> <tspan fill="#00D4FF">Full-Stack &amp; AI Engineer</tspan></text>
+    <text x="112" y="164" class="mono" font-size="13" fill="#94A3B8">Building React, PHP &amp; Python ecosystems + Jarvis Agentic AI · {repo_count} Public Repos · {live_count}+ Live Deployments</text>
+  </g>
+
+  <!-- 3. 2x2 Project Cards Constructed by Swarm -->
+  {''.join(cards_svg)}
+
+  <!-- 4. Tech Stack Badges Popped One-by-One -->
+  {''.join(badges_svg)}
+
+  <!-- 5. Bottom Status / Deploy Pill -->
   <g opacity="0">
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.32;0.36;0.92;1"/>
-    <rect x="228" y="156" width="470" height="218" rx="14" fill="#0B0F23" stroke="#00D4FF" stroke-opacity="0.45"/>
-    <rect x="252" y="174" width="154" height="20" rx="10" fill="#071E1B" stroke="#10B981" stroke-opacity="0.5"/>
-    <text x="329" y="187.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#6EE7B7">FULL-STACK &amp; AI ENGINEER</text>
-  </g>
-  <g clip-path="url(#heroTypeClip)">
-    <text x="252" y="226" class="disp" font-size="24" font-weight="800" fill="#FFFFFF">Building Scalable AI</text>
-    <text x="252" y="254" class="disp" font-size="24" font-weight="800" fill="#00D4FF">&amp; Web Ecosystems</text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.45;0.50;0.92;1"/>
-    <text x="252" y="286" class="mono" font-size="11" fill="#8892B4">React 18 · Python · PHP · FastAPI · {repo_count} Repos</text>
-    <rect x="252" y="312" width="166" height="38" rx="19" fill="url(#pbCta)" filter="url(#pbGlow)"/>
-    <text x="335" y="335" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FFFFFF">LAUNCH JARVIS ↗</text>
-    <rect x="432" y="312" width="136" height="38" rx="19" fill="#0D1229" stroke="#7C3AED" stroke-opacity="0.6"/>
-    <text x="500" y="335" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C084FC">{live_count}+ LIVE APPS</text>
+    <animate attributeName="opacity" dur="11s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.78;0.82;0.93;1"/>
+    <rect x="440" y="504" width="320" height="34" rx="17" fill="#071E1B" stroke="#10B981" stroke-opacity="0.7" filter="url(#swGlow)"/>
+    <circle cx="464" cy="521" r="4.5" fill="#10B981"/>
+    <text x="610" y="525" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#6EE7B7">✓ PORTFOLIO ASSEMBLED BY SWARM</text>
   </g>
 
-  <!-- STEP 3: Analytics & Code Card Built by Jarvis AI -->
-  <rect x="718" y="156" width="0" height="0" rx="14" fill="#0B1126" stroke="#FF2D78" stroke-width="1.5" stroke-dasharray="5 4" opacity="0">
-    <animate attributeName="width" dur="10s" repeatCount="indefinite" values="0;0;434;434;0" keyTimes="0;0.42;0.54;0.94;1"/>
-    <animate attributeName="height" dur="10s" repeatCount="indefinite" values="0;0;218;218;0" keyTimes="0;0.42;0.54;0.94;1"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.42;0.55;0.58;1"/>
-  </rect>
-  <g opacity="0">
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.52;0.56;0.92;1"/>
-    <rect x="718" y="156" width="434" height="218" rx="14" fill="#0B0F23" stroke="#FF2D78" stroke-opacity="0.45"/>
-    <text x="742" y="184" class="mono" font-size="10.5" font-weight="700" fill="#FB7185">LIVE TELEMETRY PREVIEW</text>
-    <text x="1128" y="184" text-anchor="end" class="mono" font-size="10" fill="#00D4FF">99.9% UPTIME</text>
-
-    <!-- Animated Chart Bars -->
-    <rect x="746" y="314" width="32" height="0" rx="6" fill="#7C3AED">
-      <animate attributeName="height" dur="10s" repeatCount="indefinite" values="0;0;58;58;0" keyTimes="0;0.56;0.64;0.92;1"/>
-      <animate attributeName="y" dur="10s" repeatCount="indefinite" values="314;314;256;256;314" keyTimes="0;0.56;0.64;0.92;1"/>
-    </rect>
-    <rect x="790" y="314" width="32" height="0" rx="6" fill="#A855F7">
-      <animate attributeName="height" dur="10s" repeatCount="indefinite" values="0;0;86;86;0" keyTimes="0;0.58;0.66;0.92;1"/>
-      <animate attributeName="y" dur="10s" repeatCount="indefinite" values="314;314;228;228;314" keyTimes="0;0.58;0.66;0.92;1"/>
-    </rect>
-    <rect x="834" y="314" width="32" height="0" rx="6" fill="#00D4FF">
-      <animate attributeName="height" dur="10s" repeatCount="indefinite" values="0;0;106;106;0" keyTimes="0;0.60;0.68;0.92;1"/>
-      <animate attributeName="y" dur="10s" repeatCount="indefinite" values="314;314;208;208;314" keyTimes="0;0.60;0.68;0.92;1"/>
-    </rect>
-    <rect x="878" y="314" width="32" height="0" rx="6" fill="#FF2D78">
-      <animate attributeName="height" dur="10s" repeatCount="indefinite" values="0;0;74;74;0" keyTimes="0;0.62;0.70;0.92;1"/>
-      <animate attributeName="y" dur="10s" repeatCount="indefinite" values="314;314;240;240;314" keyTimes="0;0.62;0.70;0.92;1"/>
-    </rect>
-
-    <!-- Mini Code Box -->
-    <rect x="934" y="206" width="194" height="108" rx="10" fill="#060814" stroke="#7C3AED" stroke-opacity="0.35"/>
-    <text x="948" y="228" class="mono" font-size="10" fill="#C084FC">const stack = &#123;</text>
-    <text x="958" y="246" class="mono" font-size="10" fill="#00D4FF">ui: "React 18",</text>
-    <text x="958" y="264" class="mono" font-size="10" fill="#6EE7B7">ai: "Jarvis",</text>
-    <text x="958" y="282" class="mono" font-size="10" fill="#FCD34D">api: "FastAPI"</text>
-    <text x="948" y="300" class="mono" font-size="10" fill="#C084FC">&#125;;</text>
-
-    <text x="746" y="352" class="mono" font-size="10.5" fill="#94A3B8">Synced live via GitHub Actions · Zero Third-Party Lag</text>
-  </g>
-
-  <!-- STEP 4: Deploy Success Highlight Pulse -->
-  <rect x="222" y="78" width="936" height="302" rx="16" stroke="#10B981" stroke-width="2" opacity="0">
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;0.85;0;0" keyTimes="0;0.76;0.82;0.92;1"/>
-  </rect>
-  <g opacity="0">
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.76;0.80;0.92;1"/>
-    <rect x="866" y="96" width="150" height="28" rx="14" fill="#07221B" stroke="#10B981"/>
-    <text x="941" y="114" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#6EE7B7">✓ BUILT IN REAL-TIME</text>
-  </g>
-
-  <!-- Click Ripples Synced to Cursor Actions -->
-  <circle cx="300" cy="336" r="2" stroke="#00D4FF" stroke-width="1.8" fill="none" opacity="0">
-    <animate attributeName="r" dur="10s" repeatCount="indefinite" values="2;2;24;24" keyTimes="0;0.49;0.58;1"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;0.95;0;0" keyTimes="0;0.49;0.50;0.58;1"/>
-  </circle>
-  <circle cx="845" cy="255" r="2" stroke="#FF2D78" stroke-width="1.8" fill="none" opacity="0">
-    <animate attributeName="r" dur="10s" repeatCount="indefinite" values="2;2;24;24" keyTimes="0;0.61;0.70;1"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;0.95;0;0" keyTimes="0;0.61;0.62;0.70;1"/>
-  </circle>
-  <circle cx="1081" cy="110" r="2" stroke="#10B981" stroke-width="2" fill="none" opacity="0">
-    <animate attributeName="r" dur="10s" repeatCount="indefinite" values="2;2;28;28" keyTimes="0;0.75;0.86;1"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.75;0.76;0.86;1"/>
-  </circle>
-
-  <!-- The 3 Autonomous Collaborator Cursors -->
-  {c_ui}
-  {c_dev}
-  {c_ai}
+  <!-- 6. The 10 Swarming Cursors -->
+  {''.join(cursors)}
 </svg>
 """
 
