@@ -238,6 +238,50 @@ def esc(text: Any) -> str:
     return html.escape(str(text or ""), quote=True)
 
 
+def render_auto_cursor(
+    label: str,
+    color: str,
+    path_d: str,
+    dur: str,
+    begin: str = "0s",
+    trail: bool = True,
+    ripples: list[tuple[int, int, str]] | None = None,
+) -> str:
+    """Render an autonomous Figma-style multiplayer cursor with comet trail and click ripples."""
+    pill_w = max(62, int(len(label) * 6.8 + 18))
+    parts: list[str] = []
+
+    if ripples:
+        for rx, ry, rbegin in ripples:
+            parts.append(
+                f'<circle cx="{rx}" cy="{ry}" r="2" stroke="{color}" stroke-width="1.6" fill="none" opacity="0">'
+                f'<animate attributeName="r" values="2;22" dur="1.4s" begin="{rbegin}" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0.95;0" dur="1.4s" begin="{rbegin}" repeatCount="indefinite"/>'
+                f"</circle>"
+            )
+
+    if trail:
+        base_s = float(begin.rstrip("s")) if begin.endswith("s") else 0.0
+        for tr, topac, offset in [(3.6, 0.5, 0.12), (2.4, 0.28, 0.24)]:
+            tdelay = f"{base_s + offset:.2f}s"
+            parts.append(
+                f'<circle r="{tr}" fill="{color}" opacity="{topac}">'
+                f'<animateMotion dur="{dur}" begin="{tdelay}" repeatCount="indefinite" calcMode="paced" path="{path_d}"/>'
+                f"</circle>"
+            )
+
+    parts.append(
+        f'<g>'
+        f'<animateMotion dur="{dur}" begin="{begin}" repeatCount="indefinite" calcMode="paced" path="{path_d}"/>'
+        f'<path d="M 0 0 L 0 17 L 4.5 13.2 L 8.2 20 L 10.6 18.8 L 7.0 12.0 L 12.8 11.6 Z" '
+        f'fill="{color}" stroke="#04050D" stroke-width="1.3" stroke-linejoin="round"/>'
+        f'<rect x="11" y="13" width="{pill_w}" height="20" rx="10" fill="#070A18" fill-opacity="0.92" stroke="{color}" stroke-width="1.1"/>'
+        f'<text x="{11 + pill_w / 2:.1f}" y="26.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#EEF2FF">{esc(label)}</text>'
+        f"</g>"
+    )
+    return "\n  ".join(parts)
+
+
 def render_hud_header(data: dict[str, Any]) -> str:
     """Render the upgraded Cyber-Luxury JARVIS // AYAAN.SYS command header SVG."""
     repo_count = data["public_repos"]
@@ -403,6 +447,31 @@ def render_hud_header(data: dict[str, Any]) -> str:
     <text x="0" y="7" text-anchor="middle" class="mono" font-size="22" font-weight="700" fill="#EEF2FF">&lt;AK/&gt;</text>
     <text x="0" y="142" text-anchor="middle" class="mono" font-size="10" fill="#8892B4" letter-spacing="2.2">JARVIS CORE v2.6</text>
   </g>
+
+  <!-- Autonomous Multiplayer Cursors -->
+  {render_auto_cursor(
+      "Jarvis · AI",
+      "#00D4FF",
+      "M 210 118 C 360 72, 540 165, 680 255 C 790 315, 920 230, 960 155 C 900 75, 520 55, 210 118 Z",
+      "11s",
+      ripples=[(210, 118, "0s"), (680, 255, "3.7s")],
+  )}
+  {render_auto_cursor(
+      "React · UI",
+      "#A855F7",
+      "M 490 42 C 660 40, 740 120, 560 175 C 380 230, 150 285, 115 245 C 160 155, 340 46, 490 42 Z",
+      "13s",
+      begin="0.6s",
+      ripples=[(490, 42, "0.6s"), (115, 245, "6.5s")],
+  )}
+  {render_auto_cursor(
+      "EDITH · Ops",
+      "#FF2D78",
+      "M 1020 74 C 1135 120, 1120 270, 995 290 C 865 275, 750 185, 815 110 C 880 55, 950 52, 1020 74 Z",
+      "10s",
+      begin="1.2s",
+      ripples=[(1020, 74, "1.2s")],
+  )}
 </svg>
 """
 
@@ -571,6 +640,16 @@ def render_project_card(
 
   {''.join(pills)}
   <text x="366" y="180" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{accent}">OPEN ↗</text>
+
+  <!-- Subtle Auto-Pointer Hovering Launch Button -->
+  <circle cx="348" cy="176" r="2" stroke="{accent}" stroke-width="1.4" fill="none" opacity="0">
+    <animate attributeName="r" values="2;16" dur="1.2s" begin="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.85;0" dur="1.2s" begin="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <g>
+    <animateMotion dur="7s" repeatCount="indefinite" calcMode="paced" path="M 210 92 C 275 115, 330 148, 348 176 C 320 192, 180 145, 210 92 Z"/>
+    <path d="M 0 0 L 0 13 L 3.5 10 L 6.3 15.2 L 8.2 14.3 L 5.4 9.2 L 9.8 8.9 Z" fill="{accent}" stroke="#04050D" stroke-width="1.1"/>
+  </g>
 </svg>
 """
 
@@ -792,6 +871,23 @@ def render_architecture_matrix() -> str:
   <polygon points="{' '.join(data_pts)}" fill="url(#radarFill)" stroke="#00D4FF" stroke-width="2"/>
   {''.join(dot_nodes)}
   {''.join(labels)}
+
+  <!-- Autonomous Agent Cursors -->
+  {render_auto_cursor(
+      "Agent-01",
+      "#00D4FF",
+      "M 64 114 C 140 120, 220 155, 340 154 C 460 150, 560 112, 470 112 C 330 112, 160 185, 64 114 Z",
+      "10s",
+      ripples=[(232, 154, "2.5s"), (470, 112, "6s")],
+  )}
+  {render_auto_cursor(
+      "Builder",
+      "#FFB700",
+      "M 640 200 C 780 240, 940 245, 1000 100 C 1075 155, 960 250, 740 265 C 620 265, 560 215, 640 200 Z",
+      "12s",
+      begin="0.8s",
+      ripples=[(1000, 100, "4.5s")],
+  )}
 </svg>
 """
 
@@ -845,6 +941,14 @@ def render_mission_timeline() -> str:
   </circle>
 
   {''.join(nodes_svg)}
+
+  {render_auto_cursor(
+      "Ayaan.dev",
+      "#00D4FF",
+      "M 155 152 C 300 125, 360 165, 450 152 C 600 125, 660 165, 745 152 C 890 125, 960 165, 1040 152 C 880 198, 420 198, 155 152 Z",
+      "12s",
+      ripples=[(155, 152, "0s"), (450, 152, "3s"), (745, 152, "6s"), (1040, 152, "9s")],
+  )}
 </svg>
 """
 
