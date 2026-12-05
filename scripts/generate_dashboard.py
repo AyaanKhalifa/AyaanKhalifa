@@ -154,10 +154,11 @@ def collect_telemetry() -> dict[str, Any]:
         for name, size in sorted_langs[:6]
     ]
 
+    hidden_repos = {USERNAME, "kuku17"}
     recent_repos = [
         {"name": r.get("name"), "language": r.get("language"), "pushed_at": r.get("pushed_at"), "homepage": r.get("homepage")}
         for r in non_fork_repos
-        if r.get("name") != USERNAME
+        if r.get("name") not in hidden_repos
     ][:5]
 
     contributions = gql_data.get("contributionsCollection") if gql_data else None

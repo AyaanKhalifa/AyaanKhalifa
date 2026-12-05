@@ -129,12 +129,6 @@
     <td>Automated student marksheet &amp; result generator · JS</td>
   </tr>
   <tr>
-    <td><b>Kuku17</b></td>
-    <td><a href="https://kuku17.vercel.app">kuku17.vercel.app ↗</a></td>
-    <td><a href="https://github.com/AyaanKhalifa/kuku17">AyaanKhalifa/kuku17</a></td>
-    <td>Interactive celebration microsite · CSS, HTML</td>
-  </tr>
-  <tr>
     <td><b>Portfolio v1</b></td>
     <td><a href="https://ayaankhalifa.github.io/portfolio1/">ayaankhalifa.github.io/portfolio1 ↗</a></td>
     <td><a href="https://github.com/AyaanKhalifa/portfolio1">AyaanKhalifa/portfolio1</a></td>
