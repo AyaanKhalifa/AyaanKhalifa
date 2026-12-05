@@ -24,6 +24,12 @@
   </a>
 </p>
 
+<a href="https://ayaankhalifa.github.io/Portfolio/">
+  <img src="./assets/page-builder-sim.svg" width="100%" alt="Live Multi-Cursor Page Builder Simulation" />
+</a>
+
+<br/><br/>
+
 <img src="./assets/telemetry-bento.svg" width="100%" alt="System Telemetry, Language DNA Matrix, and Recent Ship Log" />
 
 <br/><br/>
