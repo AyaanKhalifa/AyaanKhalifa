@@ -117,6 +117,12 @@
     <td>Footwear store in Chikhli · React, GSAP, Tailwind CSS</td>
   </tr>
   <tr>
+    <td><b>Royale Vista HMS</b></td>
+    <td><a href="https://royalevista.infinityfree.me/">royalevista.infinityfree.me ↗</a></td>
+    <td><a href="https://github.com/AyaanKhalifa/hotel">AyaanKhalifa/hotel</a></td>
+    <td>Hotel Management System · PHP, React, MySQL</td>
+  </tr>
+  <tr>
     <td><b>Kirti Chasma Ghar</b></td>
     <td><a href="https://ayaankhalifa.github.io/kcg/">ayaankhalifa.github.io/kcg ↗</a></td>
     <td><a href="https://github.com/AyaanKhalifa/kcg">AyaanKhalifa/kcg</a></td>
