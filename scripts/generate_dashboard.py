@@ -388,20 +388,20 @@ def render_hud_header(data: dict[str, Any]) -> str:
   <path d="M 1132 358 L 1172 358 M 1198 292 L 1198 332" stroke="#FF2D78" stroke-width="2.5" stroke-linecap="round"/>
 
   <!-- Top Telemetry Chips -->
-  <rect x="44" y="28" width="308" height="28" rx="14" fill="#0C0F22" stroke="#7C3AED" stroke-opacity="0.45"/>
-  <text x="62" y="46" class="mono" font-size="11" fill="#C084FC" letter-spacing="1.6">SYS.ID // AYAAN.KHALIFA · VNSGU</text>
+  <rect x="44" y="28" width="318" height="28" rx="14" fill="#0C0F22" stroke="#7C3AED" stroke-opacity="0.45"/>
+  <text x="62" y="46" class="mono" font-size="11" fill="#C084FC" letter-spacing="1.6">SYS.ID // AYAAN.KHALIFA · MCA @ GTU</text>
 
-  <rect x="366" y="28" width="256" height="28" rx="14" fill="#071A1B" stroke="#10B981" stroke-opacity="0.5"/>
-  <circle cx="384" cy="42" r="4.5" fill="#10B981" class="pulse" filter="url(#glow)"/>
-  <text x="398" y="46" class="mono" font-size="10.8" fill="#6EE7B7" letter-spacing="0.9">ONLINE · AVAILABLE FOR HIRE</text>
+  <rect x="376" y="28" width="256" height="28" rx="14" fill="#071A1B" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="394" cy="42" r="4.5" fill="#10B981" class="pulse" filter="url(#glow)"/>
+  <text x="408" y="46" class="mono" font-size="10.8" fill="#6EE7B7" letter-spacing="0.9">ONLINE · AVAILABLE FOR HIRE</text>
 
-  <rect x="636" y="28" width="218" height="28" rx="14" fill="#0B0F24" stroke="#00D4FF" stroke-opacity="0.38"/>
-  <text x="745" y="46" text-anchor="middle" class="mono" font-size="10.5" fill="#38BDF8" letter-spacing="1">{repo_count} REPOS · {live_count} LIVE · {code_mb}</text>
+  <rect x="646" y="28" width="218" height="28" rx="14" fill="#0B0F24" stroke="#00D4FF" stroke-opacity="0.38"/>
+  <text x="755" y="46" text-anchor="middle" class="mono" font-size="10.5" fill="#38BDF8" letter-spacing="1">{repo_count} REPOS · {live_count} LIVE · {code_mb}</text>
 
   <!-- Hero Identity -->
   <text x="46" y="128" class="disp" font-size="64" font-weight="800" letter-spacing="-1.8" fill="url(#titleGrad)" filter="url(#glow)">Ayaan Khalifa</text>
-  <text x="48" y="168" class="disp" font-size="22" font-weight="600" fill="#EEF2FF">Full-Stack Architect &amp; <tspan fill="#00D4FF">Agentic AI Engineer</tspan></text>
-  <text x="48" y="198" class="mono" font-size="13" fill="#8892B4">Crafting scalable React/PHP/Python platforms &amp; autonomous AI agents (Jarvis · EDITH) · Gujarat, IN</text>
+  <text x="48" y="168" class="disp" font-size="22" font-weight="600" fill="#EEF2FF">MCA Student (GTU) · <tspan fill="#00D4FF">Full-Stack &amp; AI Engineer</tspan></text>
+  <text x="48" y="198" class="mono" font-size="13" fill="#8892B4">BCA (VNSGU) → MCA (GTU) · Building React/PHP/Python platforms &amp; Agentic AI · Gujarat, IN</text>
 
   <!-- Live Boot Console -->
   <rect x="46" y="220" width="796" height="106" rx="14" fill="#050713" stroke="#7C3AED" stroke-opacity="0.38"/>
@@ -655,29 +655,15 @@ def render_project_card(
 
 
 def generate_project_cards() -> None:
-    """Create the 6 bespoke clickable project card SVGs."""
+    """Create the 6 bespoke clickable project card SVGs for verified live deployments."""
     cards = [
         (
-            "card-heyo.svg",
-            "SOCIAL · LIVE",
-            "HEYO Platform",
-            "Privacy-first social introduction app —",
-            '"Say hello, naturally."',
-            ["React 18", "Framer", "Supabase"],
-            "#00D4FF",
-            "#7C3AED",
-            '<rect x="0" y="6" width="84" height="44" rx="10" fill="#0B1126" stroke="#00D4FF" stroke-opacity="0.35"/>'
-            '<circle cx="22" cy="28" r="10" fill="#7C3AED" opacity="0.7"/>'
-            '<circle cx="42" cy="28" r="10" fill="#00D4FF" opacity="0.65"><animate attributeName="cx" values="42;48;42" dur="3s" repeatCount="indefinite"/></circle>'
-            '<circle cx="64" cy="28" r="4" fill="#10B981"/>',
-        ),
-        (
-            "card-jarvis.svg",
-            "AI AGENT · LIVE",
-            "Jarvis AI Core",
-            "Autonomous assistant with voice ops,",
-            "RAG pipelines & smart tool execution.",
-            ["Python", "FastAPI", "LLMs"],
+            "card-el.svg",
+            "3D AI · LIVE",
+            "EL AI Studio",
+            "Cyberpunk 3D autonomous AI & coding",
+            "agent studio deployed on Vercel.",
+            ["AI Agent", "3D UI", "Vercel"],
             "#A855F7",
             "#FF2D78",
             '<circle cx="46" cy="28" r="20" stroke="#A855F7" stroke-opacity="0.4" stroke-dasharray="10 6"><animateTransform attributeName="transform" type="rotate" from="0 46 28" to="360 46 28" dur="8s" repeatCount="indefinite"/></circle>'
@@ -686,7 +672,7 @@ def generate_project_cards() -> None:
         ),
         (
             "card-ha.svg",
-            "FULL-STACK · LIVE",
+            "BOOKING · LIVE",
             "Habibi Airways",
             "Airline booking ecosystem with real-time",
             "seat maps, fare matrix & Firebase auth.",
@@ -698,25 +684,11 @@ def generate_project_cards() -> None:
             '<circle cx="6" cy="42" r="3" fill="#38BDF8"/><circle cx="86" cy="36" r="3" fill="#A855F7"/>',
         ),
         (
-            "card-hotel.svg",
-            "HOSPITALITY · LIVE",
-            "Royale Vista HMS",
-            "Hotel management suite with automated",
-            "bookings, room availability & analytics.",
-            ["PHP", "React", "MySQL"],
-            "#FFB700",
-            "#FF2D78",
-            '<rect x="14" y="30" width="12" height="18" rx="3" fill="#FFB700" opacity="0.65"/>'
-            '<rect x="32" y="18" width="12" height="30" rx="3" fill="#A855F7" opacity="0.85"><animate attributeName="height" values="22;32;22" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y" values="26;16;26" dur="2.6s" repeatCount="indefinite"/></rect>'
-            '<rect x="50" y="10" width="12" height="38" rx="3" fill="#00D4FF" opacity="0.85"/>'
-            '<rect x="68" y="24" width="12" height="24" rx="3" fill="#FF2D78" opacity="0.75"/>',
-        ),
-        (
             "card-workflow.svg",
-            "CROSS-PLAT · LIVE",
+            "PAYROLL · LIVE",
             "WorkFlow Pro",
-            "Web & Capacitor Android analytics hub",
-            "with interactive charts & XLSX export.",
+            "Salary & payroll management hub for web",
+            "& Capacitor Android with XLSX export.",
             ["React", "Capacitor", "Recharts"],
             "#10B981",
             "#00D4FF",
@@ -726,7 +698,7 @@ def generate_project_cards() -> None:
         (
             "card-spend.svg",
             "FINTECH · LIVE",
-            "Spend Tracker",
+            "SpendTracker Pro",
             "Personal finance & expense tracker with",
             "real-time Recharts & Firebase sync.",
             ["React", "Recharts", "Firebase"],
@@ -735,6 +707,32 @@ def generate_project_cards() -> None:
             '<circle cx="48" cy="28" r="18" stroke="#1E2342" stroke-width="6"/>'
             '<circle cx="48" cy="28" r="18" stroke="#FF2D78" stroke-width="6" stroke-dasharray="68 113" stroke-linecap="round" transform="rotate(-90 48 28)"/>'
             '<circle cx="48" cy="28" r="18" stroke="#FFB700" stroke-width="6" stroke-dasharray="28 113" stroke-dashoffset="-74" stroke-linecap="round" transform="rotate(-90 48 28)"/>',
+        ),
+        (
+            "card-moviehub.svg",
+            "MEDIA · LIVE",
+            "MovieHub",
+            "Movies, web series & anime discovery",
+            "platform powered by React & Firebase.",
+            ["React", "Axios", "Firebase"],
+            "#00D4FF",
+            "#7C3AED",
+            '<rect x="6" y="8" width="76" height="40" rx="8" fill="#0B1126" stroke="#00D4FF" stroke-opacity="0.4"/>'
+            '<polygon points="38,18 38,38 56,28" fill="#00D4FF"/>',
+        ),
+        (
+            "card-manhar.svg",
+            "COMMERCE · LIVE",
+            "Manhar Shoes",
+            "Premium footwear storefront in Chikhli",
+            "with GSAP motion & Tailwind CSS.",
+            ["React", "GSAP", "Tailwind"],
+            "#FFB700",
+            "#FF2D78",
+            '<rect x="14" y="30" width="12" height="18" rx="3" fill="#FFB700" opacity="0.65"/>'
+            '<rect x="32" y="18" width="12" height="30" rx="3" fill="#A855F7" opacity="0.85"><animate attributeName="height" values="22;32;22" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y" values="26;16;26" dur="2.6s" repeatCount="indefinite"/></rect>'
+            '<rect x="50" y="10" width="12" height="38" rx="3" fill="#00D4FF" opacity="0.85"/>'
+            '<rect x="68" y="24" width="12" height="24" rx="3" fill="#FF2D78" opacity="0.75"/>',
         ),
     ]
     for args in cards:
@@ -896,9 +894,9 @@ def render_mission_timeline() -> str:
     """Render an animated 4-node Engineering Journey & Education timeline SVG."""
     milestones = [
         ("2023 — 2026", "BCA · VNSGU Surat", "CS Core · DBMS · OS · Web", "#A855F7", 155),
-        ("AUG 2025 — 2026", "Full-Stack Builder", "HEYO · Habibi Airways · HMS", "#00D4FF", 450),
-        ("OCT — NOV 2025", "Thats End Tech (120h)", "React UI · REST · Firebase", "#FFB700", 745),
-        ("MAR 2026 — NOW", "Prompt & AI Engineer", "Jarvis · EDITH · RAG · FastAPI", "#FF2D78", 1040),
+        ("OCT — NOV 2025", "Thats End Tech (120h)", "React UI · REST · Firebase", "#FFB700", 450),
+        ("2025 — PRESENT", "Full-Stack & AI Dev", "EL AI · Habibi · WorkFlow", "#00D4FF", 745),
+        ("2026 — PRESENT", "MCA · GTU (Studying)", "Master of Computer Appl.", "#FF2D78", 1040),
     ]
 
     nodes_svg = []
@@ -1065,10 +1063,10 @@ def render_page_builder_sim(data: dict[str, Any]) -> str:
         )
 
     cards_spec = [
-        (110, 192, "HEYO Platform", "Privacy-first social intro app", "React 18 · Supabase", "#00D4FF", "0.26", "0.38"),
-        (614, 192, "Jarvis AI Core", "Autonomous agent & RAG tools", "Python · FastAPI · LLMs", "#A855F7", "0.28", "0.40"),
-        (110, 326, "Habibi Airways", "Live seat map & booking engine", "React · Firebase · Node", "#FF2D78", "0.42", "0.56"),
-        (614, 326, "Royale Vista HMS", "Full-stack hotel analytics suite", "PHP · React · MySQL", "#FFB700", "0.44", "0.58"),
+        (110, 192, "EL AI Studio", "Cyberpunk 3D AI coding agent", "AI Agent · 3D UI · Vercel", "#00D4FF", "0.26", "0.38"),
+        (614, 192, "Habibi Airways", "Live seat map & booking engine", "React · Firebase · Node", "#A855F7", "0.28", "0.40"),
+        (110, 326, "WorkFlow Pro", "Salary & payroll management hub", "React · Capacitor · Recharts", "#FF2D78", "0.42", "0.56"),
+        (614, 326, "SpendTracker Pro", "Real-time expense analytics app", "React · Recharts · Firebase", "#FFB700", "0.44", "0.58"),
     ]
     cards_svg = []
     for cx, cy, ctitle, cdesc, ctech, ccolor, ts, te in cards_spec:
@@ -1257,7 +1255,7 @@ def render_activity_wave(data: dict[str, Any]) -> str:
   {''.join(nodes_svg)}
 
   <text x="28" y="180" class="mono" font-size="9.5" fill="#8892B4">JARVIS TELEMETRY ENGINE · GITHUB ACTIONS CRON (6H)</text>
-  <text x="1172" y="180" text-anchor="end" class="mono" font-size="9.5" fill="#C084FC">AYAANKHALIFA.GITHUB.IO/PORTFOLIO</text>
+  <text x="1172" y="180" text-anchor="end" class="mono" font-size="9.5" fill="#C084FC">GITHUB.COM/AYAANKHALIFA</text>
 </svg>
 """
 

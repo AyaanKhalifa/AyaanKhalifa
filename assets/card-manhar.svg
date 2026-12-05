@@ -25,19 +25,19 @@
 
   <rect x="22" y="20" width="122" height="22" rx="11" fill="#091B1D" stroke="#10B981" stroke-opacity="0.45"/>
   <circle cx="35" cy="31" r="3.5" fill="#10B981" class="lpulse"/>
-  <text x="45" y="34.5" class="mono" font-size="9.5" font-weight="700" fill="#6EE7B7">HOSPITALITY · LIVE</text>
+  <text x="45" y="34.5" class="mono" font-size="9.5" font-weight="700" fill="#6EE7B7">COMMERCE · LIVE</text>
 
   <g transform="translate(278, 16)">
     <rect x="14" y="30" width="12" height="18" rx="3" fill="#FFB700" opacity="0.65"/><rect x="32" y="18" width="12" height="30" rx="3" fill="#A855F7" opacity="0.85"><animate attributeName="height" values="22;32;22" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y" values="26;16;26" dur="2.6s" repeatCount="indefinite"/></rect><rect x="50" y="10" width="12" height="38" rx="3" fill="#00D4FF" opacity="0.85"/><rect x="68" y="24" width="12" height="24" rx="3" fill="#FF2D78" opacity="0.75"/>
   </g>
 
-  <text x="22" y="76" class="disp" font-size="22" font-weight="800" fill="#F8FAFC">Royale Vista HMS</text>
-  <text x="22" y="104" class="disp" font-size="12.8" fill="#94A3B8">Hotel management suite with automated</text>
-  <text x="22" y="123" class="disp" font-size="12.8" fill="#94A3B8">bookings, room availability &amp; analytics.</text>
+  <text x="22" y="76" class="disp" font-size="22" font-weight="800" fill="#F8FAFC">Manhar Shoes</text>
+  <text x="22" y="104" class="disp" font-size="12.8" fill="#94A3B8">Premium footwear storefront in Chikhli</text>
+  <text x="22" y="123" class="disp" font-size="12.8" fill="#94A3B8">with GSAP motion &amp; Tailwind CSS.</text>
 
   <line x1="22" y1="146" x2="366" y2="146" stroke="#FFB700" stroke-opacity="0.16"/>
 
-  <rect x="22" y="164" width="56" height="24" rx="12" fill="#0E132B" stroke="#FFB700" stroke-opacity="0.35"/><text x="50.0" y="179.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">PHP</text><rect x="86" y="164" width="56" height="24" rx="12" fill="#0E132B" stroke="#FFB700" stroke-opacity="0.35"/><text x="114.0" y="179.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">React</text><rect x="150" y="164" width="56" height="24" rx="12" fill="#0E132B" stroke="#FFB700" stroke-opacity="0.35"/><text x="178.0" y="179.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">MySQL</text>
+  <rect x="22" y="164" width="56" height="24" rx="12" fill="#0E132B" stroke="#FFB700" stroke-opacity="0.35"/><text x="50.0" y="179.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">React</text><rect x="86" y="164" width="56" height="24" rx="12" fill="#0E132B" stroke="#FFB700" stroke-opacity="0.35"/><text x="114.0" y="179.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">GSAP</text><rect x="150" y="164" width="76" height="24" rx="12" fill="#0E132B" stroke="#FFB700" stroke-opacity="0.35"/><text x="187.8" y="179.5" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Tailwind</text>
   <text x="366" y="180" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#FFB700">OPEN ↗</text>
 
   <!-- Subtle Auto-Pointer Hovering Launch Button -->

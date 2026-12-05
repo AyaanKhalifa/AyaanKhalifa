@@ -31,7 +31,7 @@
     <circle cx="48" cy="28" r="18" stroke="#1E2342" stroke-width="6"/><circle cx="48" cy="28" r="18" stroke="#FF2D78" stroke-width="6" stroke-dasharray="68 113" stroke-linecap="round" transform="rotate(-90 48 28)"/><circle cx="48" cy="28" r="18" stroke="#FFB700" stroke-width="6" stroke-dasharray="28 113" stroke-dashoffset="-74" stroke-linecap="round" transform="rotate(-90 48 28)"/>
   </g>
 
-  <text x="22" y="76" class="disp" font-size="22" font-weight="800" fill="#F8FAFC">Spend Tracker</text>
+  <text x="22" y="76" class="disp" font-size="22" font-weight="800" fill="#F8FAFC">SpendTracker Pro</text>
   <text x="22" y="104" class="disp" font-size="12.8" fill="#94A3B8">Personal finance &amp; expense tracker with</text>
   <text x="22" y="123" class="disp" font-size="12.8" fill="#94A3B8">real-time Recharts &amp; Firebase sync.</text>
 
